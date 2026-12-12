@@ -116,7 +116,7 @@ textarea{width:100%;min-height:110px;font:14px/1.5 inherit;color:var(--ink);back
 
 <form id="f" autocomplete="off">
   <p class="say">I have $<input id="sav" type="text" inputmode="numeric" aria-label="Savings in US dollars"> saved. I'm <input id="age" type="number" min="16" max="100" aria-label="Age">, in a household of <input id="hh" type="number" min="1" max="8" aria-label="People in household">, and I'd live <select id="ls" aria-label="Lifestyle"><option value="frugal">frugally</option><option value="comfortable">comfortably</option><option value="luxury">in some luxury</option></select> <select id="car" aria-label="Car"><option value="0">without a car</option><option value="1">with a car</option></select>.</p>
-  <p class="say small">Returns <input id="ret" type="number" step="0.5" aria-label="Annual return">%, inflation <input id="inf" type="number" step="0.5" aria-label="Inflation">%, has to last until <input id="to" type="number" min="17" max="110" aria-label="Plan until age">. I spend $<input id="spend" type="text" inputmode="numeric" placeholder="…" aria-label="Current monthly spending"> a month in <select id="home" aria-label="Current city"></select> now.</p>
+  <p class="say small">I expect <input id="ret" type="number" step="0.5" aria-label="Annual return">% returns and <input id="inf" type="number" step="0.5" aria-label="Inflation">% inflation, and need the money to last until I'm <input id="to" type="number" min="17" max="110" aria-label="Plan until age">. I currently spend $<input id="spend" type="text" inputmode="numeric" placeholder="…" aria-label="Current monthly spending"> a month in <select id="home" aria-label="Current city"></select>.</p>
 </form>
 
 <div class="zones" id="zones"></div>
@@ -140,15 +140,15 @@ textarea{width:100%;min-height:110px;font:14px/1.5 inherit;color:var(--ink);back
 <footer>
   <details><summary>Assumptions</summary>
   <ul>
-    <li>Baseline is one person living comfortably in New York: food $650, going out $300, other $300, bills $230, transit $130 a month. Other cities are scaled by their prices excluding rent.</li>
-    <li>Frugal ×0.6, luxury ×2.2. Each extra person +75%.</li>
-    <li>Rent in the centre: 1 bedroom for 1 person, 2 for 2, 3 for 3–4, 4 for 5+. Frugal is a bedroom fewer outside the centre, luxury a bedroom more.</li>
-    <li>Health cover is a typical adult premium. ×1.3 in your 40s, ×1.8 in your 50s, ×2.4 from 60. Public systems often need residency.</li>
-    <li>Car: 12% of a new compact's price a year, insurance, 80 L of petrol a month, parking and upkeep.</li>
-    <li>Monthly withdrawals at the return and inflation you enter. No tax, pension or other income.</li>
-    <li>A country is the plain average of its cities here.</li>
-    <li>Monthly temperatures are interpolated from the coldest and warmest months.</li>
-    <li>Rounded 2024–25 estimates, not live prices.</li>
+    <li>The baseline is one person living comfortably in New York, spending $650 on food, $300 on going out, $300 on other things, $230 on bills and $130 on transit each month. Other cities are scaled by their prices, not counting rent.</li>
+    <li>Frugal spending is 60% of comfortable, and luxury is 220%. Each extra person adds 75%.</li>
+    <li>Rent is for a flat in the centre with one bedroom for one person, two for two, three for three or four people, and four for five or more. Frugal means one bedroom fewer, outside the centre. Luxury means one bedroom more.</li>
+    <li>Health cover is a typical premium for an adult under 40. It's 1.3 times that in your 40s, 1.8 times in your 50s and 2.4 times from 60. Public systems often require residency.</li>
+    <li>Car costs include depreciation of 12% of a new compact car's price per year, insurance, 80 litres of petrol a month, and parking and upkeep.</li>
+    <li>Money is withdrawn monthly, with the returns and inflation you enter. Tax, pensions and other income aren't included.</li>
+    <li>A country's figures are the average of its cities listed here.</li>
+    <li>Monthly temperatures are estimated from each city's coldest and warmest months.</li>
+    <li>All figures are rounded estimates from 2024–25, not live prices.</li>
   </ul>
   </details>
   <p><a href="https://github.com/Cabaretman/where-can-i-quit">Source</a></p>
@@ -396,7 +396,7 @@ function write(F){
   const p = sel, v = p.v, k = p.c, c = cost(p), y = years(c.total, F), o = c.o;
   const end = F.age + y;
   const head = !isFinite(y) ? 'Never runs out'
-    : `${y < 1 ? '<1 year' : y < 10 ? y.toFixed(1) + ' years' : Math.round(y) + ' years'}<span>${end >= 100 ? ' · past 100' : ` · to age ${Math.floor(end)}`}</span>`;
+    : `${y < 1 ? '<1 year' : y < 10 ? y.toFixed(1) + ' years' : Math.round(y) + ' years'}<span>${end >= 100 ? ', past age 100' : `, until age ${Math.floor(end)}`}</span>`;
   const parts = [[`Rent ${c.beds}-bed`,o.rent],['Food',o.food],[S.car === '1' ? 'Car' : 'Transport',o.move],['Bills',o.bills],['Health',o.health],['Fun',o.fun],['Other',o.other]];
   const T = temps(v), mask = T.map(t => t >= 15 && t <= 26);
   const nd = need(c.total, F), got = Math.min(1, F.B / nd);
@@ -412,15 +412,15 @@ function write(F){
     `<div class="crumb">${p.kind === 'city' ? esc(k.name) : p.kind === 'country' ? esc(k.region) : 'Average'}</div>` +
     `<h2>${esc(p.kind === 'multi' ? p.list.map(q => q.name).join(' + ') : p.name)}</h2>` +
     `<p class="big">${head}</p>` +
-    `<div class="need"><div class="mb tall"><i style="width:${got * 100}%"></i></div><div class="nl"><span>${usdS(F.B)}</span><span>${got >= 1 ? `covers age ${F.to}` : `${usdS(nd)} for age ${F.to}`}</span></div></div>` +
+    `<div class="need"><div class="mb tall"><i style="width:${got * 100}%"></i></div><div class="nl"><span>${usdS(F.B)} saved</span><span>${got >= 1 ? `Enough for age ${F.to}` : `${usdS(nd)} needed for age ${F.to}`}</span></div></div>` +
     `<p class="tot"><b>${usd(c.total)}</b> / month</p>` +
     `<div class="split" aria-hidden="true">${parts.map(([l,val],i) => `<i style="flex:${val};opacity:${[.9,.6,.45,.35,.27,.2,.14][i]}" title="${l}: ${usd(val)}"></i>`).join('')}</div>` +
     `<div class="legend">${parts.map(([l,val]) => `<span>${l} <b>${usd(val)}</b></span>`).join('')}</div>` +
     `<div class="months" aria-label="Average °C by month">${T.map((t,i) => `<div class="${mask[i] ? 'ok' : ''}"><span>${MONTHS[i][0]}</span>${Math.round(t)}°</div>`).join('')}</div>` +
     `<div class="stats">` +
-      stat('PM2.5', Math.round(v.pm), bar(v.pm / 60, 5 / 60), 'Annual mean, µg/m³. Line = WHO limit (5)') +
-      stat('Safety', Math.round(v.saf), bar(v.saf / 100), 'Safety index, 0–100') +
-      stat('Rain', `${(Math.round(v.rain / 10) * 10).toLocaleString('en-US')}<small>mm</small>`, bar(v.rain / 3000), 'Per year') +
+      stat('PM2.5', Math.round(v.pm), bar(v.pm / 60, 5 / 60), 'Yearly average in µg/m³. The red line is the WHO limit of 5.') +
+      stat('Safety', Math.round(v.saf), bar(v.saf / 100), 'Safety index from 0 to 100') +
+      stat('Rain', `${(Math.round(v.rain / 10) * 10).toLocaleString('en-US')}<small>mm</small>`, bar(v.rain / 3000), 'Rain per year') +
       stat('Life exp.', k.life.toFixed(0), bar((k.life - 50) / 40)) +
       stat('Health', `${usd(o.health)}<small>/mo</small>`) +
       stat('Car', `${usd(carCost(p))}<small>/mo</small>`) +
