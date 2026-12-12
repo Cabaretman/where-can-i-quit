@@ -59,18 +59,30 @@ input,select,button{font:inherit;color:inherit}
 @media(min-width:1000px){.below{grid-template-columns:minmax(0,1fr) 340px}}
 article{max-width:680px}
 .crumb{font-size:15px;color:var(--mute);margin-bottom:4px}
-.split{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:22px 0 8px;gap:2px}
-.split i{display:block;height:100%}
-.legend{font-size:14px;color:var(--mute);margin-bottom:28px}
+.split{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:6px 0 8px;gap:2px}
+.split i{display:block;height:100%;background:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px;color:var(--mute);margin-bottom:24px}
 .legend b{color:var(--ink);font-weight:600}
-.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;margin:-4px 0 22px;font-size:13px;text-align:center}
+.need{margin:10px 0 18px;max-width:420px}
+.nl{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
+.mb{position:relative;height:4px;background:var(--land);border-radius:2px;margin-top:6px}
+.mb.tall{height:8px;border-radius:4px}
+.mb i{position:absolute;inset:0 auto 0 0;background:var(--ink);border-radius:inherit}
+.mb s{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--c0)}
+.tot{margin:0}
+.tot b{font-size:22px}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:20px 24px;margin:4px 0 24px}
+.st span{display:block;font-size:13px;color:var(--mute)}
+.st b{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.st small,.more small{font-size:13px;color:var(--mute);font-weight:400;margin-left:3px}
+.st em{display:block;font-style:normal;font-size:12px;color:var(--mute);line-height:1.3;margin-top:2px}
+.more{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;margin:0 0 24px;font-size:13px;text-align:center}
 .months div{padding:3px 0;border-radius:3px}
 .months span{display:block;color:var(--mute);font-size:12px}
 .months .ok{background:var(--land)}
 .lk{all:unset;cursor:pointer;color:var(--link)}
 .lk:hover{text-decoration:underline}
-.acts{margin-top:28px;font-size:15px}
-.acts button{all:unset;cursor:pointer;color:var(--link)}
 
 .ctl{display:flex;gap:16px;align-items:center;font-size:15px;margin-bottom:8px}
 .ctl button{all:unset;cursor:pointer;color:var(--link)}
@@ -79,12 +91,8 @@ article{max-width:680px}
 aside>input{width:100%;border:0;border-bottom:1px solid var(--rule);background:transparent;padding:6px 0;font-size:16px;margin-bottom:8px}
 .avgh{font-size:12px;color:var(--mute);display:none;margin:0 0 2px}
 .avgh.show{display:block}
-.notes{list-style:none;padding:0;margin:0 0 20px}
-.notes li{margin-bottom:8px}
-.notes b{font-weight:600;margin-right:6px}
 .big{font-size:clamp(26px,3.4vw,34px);line-height:1.2;margin:0 0 6px;font-weight:700;letter-spacing:-.01em}
 .big span{font-weight:400;color:var(--mute);font-size:.6em;letter-spacing:0}
-.rain{font-size:14px;color:var(--mute);margin:-14px 0 22px}
 ol{list-style:none;margin:0;padding:0;max-height:min(70vh,760px);overflow-y:auto}
 ol li{display:flex;align-items:center;gap:8px}
 ol li input{width:17px;height:17px;margin:0;flex:none}
@@ -97,7 +105,7 @@ ol li b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 ol li.avg button{font-weight:600}
 
 footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--rule);font-size:15px;color:var(--mute);max-width:760px}
-footer h4{margin:0 0 6px;color:var(--ink);font-size:15px}
+footer summary{cursor:pointer;color:var(--ink);min-height:32px}
 footer ul{margin:0 0 12px;padding-left:18px}
 footer li{margin-bottom:4px}
 textarea{width:100%;min-height:110px;font:14px/1.5 inherit;color:var(--ink);background:var(--land);border:0;margin-top:8px;display:none}
@@ -131,7 +139,7 @@ textarea{width:100%;min-height:110px;font:14px/1.5 inherit;color:var(--ink);back
 </div>
 
 <footer>
-  <h4>Assumptions</h4>
+  <details><summary>Assumptions</summary>
   <ul>
     <li>Baseline is one person living comfortably in New York: food $650, going out $300, other $300, bills $230, transit $130 a month. Other cities are scaled by their prices excluding rent.</li>
     <li>Frugal ×0.6, luxury ×2.2. Each extra person +75%.</li>
@@ -143,6 +151,7 @@ textarea{width:100%;min-height:110px;font:14px/1.5 inherit;color:var(--ink);back
     <li>Monthly temperatures are interpolated from the coldest and warmest months.</li>
     <li>Rounded 2024–25 estimates, not live prices.</li>
   </ul>
+  </details>
   <p><a href="https://github.com/Cabaretman/where-can-i-quit">Source</a></p>
 </footer>
 </main>
@@ -154,6 +163,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const usd = v => '$' + Math.round(v).toLocaleString('en-US');
+const usdS = v => v >= 1e6 ? '$' + (Math.round(v / 1e5) / 10) + 'M' : '$' + Math.round(v / 1e3) + 'k';
 const usdK = v => v >= 1e6 ? '$' + (Math.round(v / 1e5) / 10) + ' million' : '$' + (Math.round(v / 1e3)).toLocaleString('en-US') + ',000';
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const WORD = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
@@ -293,6 +303,7 @@ function animateTo(to){
   anim = requestAnimationFrame(step);
 }
 const zoomTo = z => animateTo(zoneBox(z));
+const focusCity = v => { const w = 110; animateTo(clampVB([v.x - w / 2, v.y - w * MAP.h / MAP.w / 2, w])); };
 function zoomAt(f, cx, cy){
   const w = Math.min(MAP.w, Math.max(MINW, vb[2] * f)), r = w / vb[2];
   return clampVB([cx - (cx - vb[0]) * r, cy - (cy - vb[1]) * r, w]);
@@ -383,38 +394,39 @@ const link = (id, txt) => `<button type="button" class="lk" data-id="${id}">${es
 const lc = s => s.replace(/^[A-Z](?=[a-z])/, ch => ch.toLowerCase());
 
 function write(F){
-  const p = sel, v = p.v, k = p.c, c = cost(p), y = years(c.total, F), o = c.o, n = c.n;
+  const p = sel, v = p.v, k = p.c, c = cost(p), y = years(c.total, F), o = c.o;
   const end = F.age + y;
   const head = !isFinite(y) ? 'Never runs out'
-    : `${y < 1 ? 'Under a year' : y < 10 ? y.toFixed(1) + ' years' : Math.round(y) + ' years'}<span>${end >= 100 ? ' · past 100' : ` · runs out at ${Math.floor(end)}`}</span>`;
-  const bed = c.beds + '-bed';
-  const parts = [[`Rent, ${bed}${S.ls === 'frugal' ? ' outside centre' : ''}`,o.rent],['Food',o.food],[S.car === '1' ? 'Car + transit' : 'Transport',o.move],['Bills',o.bills],['Health',o.health],['Going out',o.fun],['Other',o.other]];
+    : `${y < 1 ? '<1 year' : y < 10 ? y.toFixed(1) + ' years' : Math.round(y) + ' years'}<span>${end >= 100 ? ' · past 100' : ` · to age ${Math.floor(end)}`}</span>`;
+  const parts = [[`Rent ${c.beds}-bed`,o.rent],['Food',o.food],[S.car === '1' ? 'Car' : 'Transport',o.move],['Bills',o.bills],['Health',o.health],['Fun',o.fun],['Other',o.other]];
   const T = temps(v), mask = T.map(t => t >= 15 && t <= 26);
-  const notes = [];
-  if (!isFinite(y) || end >= F.to) notes.push(['Spare room', `you could spend ${usd(safe(F))} a month and still last to ${F.to}`]);
-  else notes.push([`To last to ${F.to}`, `${usdK(need(c.total, F))} saved, or ${usd(safe(F))} a month`]);
-  notes.push(['Air', `PM2.5 ${Math.round(v.pm)} µg/m³. WHO says 5.`]);
-  notes.push(['Safety', `${Math.round(v.saf)} out of 100`]);
-  notes.push(['Health', `${k.hc ? esc(k.hc) + '. ' : ''}About ${usd(o.health)} a month for ${n === 1 ? 'you' : 'the household'}. Life expectancy ${k.life.toFixed(0)}, ${k.docs.toFixed(1)} doctors per 1,000.`]);
-  notes.push(['Car', `About ${usd(carCost(p))} a month to run. Petrol $${k.gas.toFixed(2)}/L, new compact ${usd(k.car)}.${k.drive ? ' Drives on the ' + k.drive + '.' : ''}`]);
-  const yl = q => ` <span class="mute">${yShort(yrsById[q.id])}</span>`;
-  let more = '';
-  if (p.kind === 'city') { const others = k.cities.filter(q => q.id !== p.id); if (others.length) more = [...others.map(q => link(q.id, q.name) + yl(q)), link(countryPlace(k.cc).id, 'country average')].join(', '); }
-  else if (p.kind === 'country' && p.list.length > 1) more = p.list.map(q => link(q.id, q.name) + yl(q)).join(', ');
-  else if (p.kind === 'multi') more = p.list.map(q => link(q.id, q.name)).join(', ');
-  if (more) notes.push([p.kind === 'city' ? 'Also in ' + esc(k.name) : 'Made up of', more]);
+  const nd = need(c.total, F), got = Math.min(1, F.B / nd);
+  const bar = (f, mark) => `<div class="mb"><i style="width:${Math.max(2, Math.min(100, f * 100))}%"></i>${mark != null ? `<s style="left:${mark * 100}%"></s>` : ''}</div>`;
+  const stat = (label, val, extra = '', tip = '') => `<div class="st"${tip ? ` title="${tip}"` : ''}><span>${label}</span><b>${val}</b>${extra}</div>`;
+  const yl = q => `<small>${yShort(yrsById[q.id])}</small>`;
+  let more = [];
+  if (p.kind === 'city') more = [...k.cities.filter(q => q.id !== p.id).map(q => link(q.id, q.name) + yl(q)), ...(k.cities.length > 1 ? [link(countryPlace(k.cc).id, 'All ' + k.name)] : [])];
+  else if (p.kind === 'country' && p.list.length > 1) more = p.list.map(q => link(q.id, q.name) + yl(q));
+  else if (p.kind === 'multi') more = p.list.map(q => link(q.id, q.name));
 
   $('#art').innerHTML =
-    `<div class="crumb">${p.kind === 'city' ? esc(k.name) : p.kind === 'country' ? esc(k.region) + (p.list.length > 1 ? ' · average of ' + p.list.length + ' cities' : '') : 'Average'}</div>` +
+    `<div class="crumb">${p.kind === 'city' ? esc(k.name) : p.kind === 'country' ? esc(k.region) : 'Average'}</div>` +
     `<h2>${esc(p.kind === 'multi' ? p.list.map(q => q.name).join(' + ') : p.name)}</h2>` +
     `<p class="big">${head}</p>` +
-    `<p>${usd(c.total)} a month${ratio !== 1 ? ', scaled to your spending' : ''}</p>` +
-    `<div class="split" aria-hidden="true">${parts.map(([l,val],i) => `<i style="flex:${val};background:var(--ink);opacity:${[.9,.6,.45,.35,.27,.2,.14][i]}" title="${l}: ${usd(val)}"></i>`).join('')}</div>` +
-    `<div class="legend">${parts.map(([l,val]) => `${l} <b>${usd(val)}</b>`).join(' · ')}</div>` +
-    `<div class="months" aria-label="Average temperature by month">${T.map((t,i) => `<div class="${mask[i] ? 'ok' : ''}"><span>${MONTHS[i][0]}</span>${Math.round(t)}°</div>`).join('')}</div>` +
-    `<p class="rain">${(Math.round(v.rain / 10) * 10).toLocaleString('en-US')} mm of rain a year</p>` +
-    `<ul class="notes">${notes.map(([a,b]) => `<li><b>${a}</b>${b}</li>`).join('')}</ul>` +
-    `<div class="acts"><button type="button" id="copy">Copy</button></div><textarea id="copyout" readonly aria-label="Summary"></textarea>`;
+    `<div class="need"><div class="mb tall"><i style="width:${got * 100}%"></i></div><div class="nl"><span>${usdS(F.B)}</span><span>${got >= 1 ? `covers age ${F.to}` : `${usdS(nd)} for age ${F.to}`}</span></div></div>` +
+    `<p class="tot"><b>${usd(c.total)}</b> / month</p>` +
+    `<div class="split" aria-hidden="true">${parts.map(([l,val],i) => `<i style="flex:${val};opacity:${[.9,.6,.45,.35,.27,.2,.14][i]}" title="${l}: ${usd(val)}"></i>`).join('')}</div>` +
+    `<div class="legend">${parts.map(([l,val]) => `<span>${l} <b>${usd(val)}</b></span>`).join('')}</div>` +
+    `<div class="months" aria-label="Average °C by month">${T.map((t,i) => `<div class="${mask[i] ? 'ok' : ''}"><span>${MONTHS[i][0]}</span>${Math.round(t)}°</div>`).join('')}</div>` +
+    `<div class="stats">` +
+      stat('PM2.5', Math.round(v.pm), bar(v.pm / 60, 5 / 60), 'Annual mean, µg/m³. Line = WHO limit (5)') +
+      stat('Safety', Math.round(v.saf), bar(v.saf / 100), 'Safety index, 0–100') +
+      stat('Rain', `${(Math.round(v.rain / 10) * 10).toLocaleString('en-US')}<small>mm</small>`, bar(v.rain / 3000), 'Per year') +
+      stat('Life exp.', k.life.toFixed(0), bar((k.life - 50) / 40)) +
+      stat('Health', `${usd(o.health)}<small>/mo</small>`, k.hc ? `<em>${esc(k.hc)}</em>` : '') +
+      stat('Car', `${usd(carCost(p))}<small>/mo</small>`, `<em>$${k.gas.toFixed(2)}/L${k.drive ? ' · drives ' + k.drive : ''}</em>`) +
+    `</div>` +
+    (more.length ? `<div class="more">${more.join('')}</div>` : '');
 }
 
 // list
@@ -452,7 +464,11 @@ function select(p, fromList){
   if (fromList && innerWidth < 1000) $('#art').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
 }
 
-$('#f').addEventListener('input', e => { fields.forEach(k => S[k] = $('#'+k).value); fit(e.target); render(); });
+$('#f').addEventListener('input', e => {
+  fields.forEach(k => S[k] = $('#'+k).value); fit(e.target);
+  if (e.target.id === 'home') { const v = cities.find(o => o.id === S.home); if (v) { focusCity(v); select(cityPlace(v)); return; } }
+  render();
+});
 $('#f').addEventListener('focusout', e => { if (e.target.id === 'sav' || e.target.id === 'spend') { e.target.value = grp(e.target.value); fit(e.target); } });
 if (document.fonts) document.fonts.ready.then(fitAll);
 $('#f').addEventListener('submit', e => e.preventDefault());
@@ -465,13 +481,8 @@ $('#list').addEventListener('click', e => {
   if (ck) { ck.checked ? multi.add(ck.dataset.cc) : multi.delete(ck.dataset.cc); if (multi.size > 1) select(multiPlace([...multi])); else { if (sel.kind === 'multi') sel = countryPlace(ck.dataset.cc); render(); } return; }
   const b = e.target.closest('button[data-id]'); if (b) select(byId(b.dataset.id), true);
 });
-$('#art').addEventListener('click', async e => {
+$('#art').addEventListener('click', e => {
   const b = e.target.closest('button[data-id]'); if (b) { select(byId(b.dataset.id), true); return; }
-  if (e.target.id === 'copy') {
-    const txt = [...$('#art').querySelectorAll('h2,.big,p,.legend,li')].map(n => n.textContent.trim()).join('\n');
-    try { await navigator.clipboard.writeText(txt); e.target.textContent = 'Copied'; setTimeout(() => e.target.textContent = 'Copy', 1500); }
-    catch(err) { const o = $('#copyout'); o.value = txt; o.style.display = 'block'; o.select(); }
-  }
 });
 window.addEventListener('hashchange', () => { const p = byId(location.hash.slice(1)); if (p && p.id !== sel.id) select(p); });
 
