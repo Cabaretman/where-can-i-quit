@@ -18,5 +18,5 @@
 # This project
 
 - `data/places.mjs` holds the dataset; `src/index.html` is the template.
-- Run `npm install && npm run build` to regenerate `index.html`, and
+- Run `node build.mjs` to regenerate `index.html`, and
   commit the built `index.html` with the source change that produced it.
