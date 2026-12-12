@@ -4,135 +4,174 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Where can I quit</title>
-<meta name="claude:search" content="Shows how many years your savings would last in 236 cities across 91 countries, at local prices in US dollars. Fill in a sentence with your savings, age, household and lifestyle, then explore a zoomable world map and a ranked list, and read a written summary of each city's costs, weather, air, safety, healthcare and car costs. A retirement runway or FIRE planner.">
+<meta name="claude:search" content="A full-screen world map showing how many years your savings would last in 236 cities across 91 countries, at local prices in US dollars. Enter savings, age, household and lifestyle in a top bar, then pick a city on the map or from a ranked list to see its monthly budget, temperatures, air quality, safety, healthcare and car costs in a floating card. A retirement runway or FIRE planner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#fff,#15171a);--ink:light-dark(#1b1b1b,#ebeae7);--mute:light-dark(#6a6a6a,#9b9da1);
---rule:light-dark(#e6e6e6,#2b2e33);--land:light-dark(#e8e8e6,#262a2f);--landon:light-dark(#d2d2cf,#3a4048);
---link:light-dark(#0b57d0,#8ab4f8);
---c0:light-dark(#c0392b,#ff6b5b);--c1:light-dark(#f08a7e,#f4a093);--c2:light-dark(#6aa5e8,#7fb3f0);--c3:light-dark(#1f5fbf,#3d82e0)}
+--bg:light-dark(#fff,#16181b);--ink:light-dark(#18181a,#eceae6);--mute:light-dark(#77756f,#8f9296);--faint:light-dark(#a8a6a0,#5f6368);
+--rule:light-dark(#e7e5e0,#2a2d31);--sea:light-dark(#efeeea,#0f1012);--land:light-dark(#fff,#1d2024);--border:light-dark(#d6d4ce,#30343a);
+--landon:light-dark(#f3ead9,#2d2a22);--track:light-dark(#eeece7,#26292d);--hover:light-dark(#f5f4f0,#202326);
+--c0:light-dark(#b8483e,#e0675b);--c1:light-dark(#e0a08c,#d9a08f);--c2:light-dark(#8fb0cf,#7fa6cf);--c3:light-dark(#2e5f8f,#5b97d6);
+--shadow:0 1px 2px rgb(0 0 0/.05),0 10px 30px rgb(0 0 0/.08)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
-main{max-width:1280px;margin:0 auto;padding:24px max(16px,3vw) 64px}
-h1{font-size:24px;margin:0 0 14px;letter-spacing:-.01em}
-h2{font-size:clamp(34px,5vw,48px);line-height:1.05;margin:0 0 14px;letter-spacing:-.02em}
-p{margin:0 0 16px}
-a,.lk{color:var(--link)}
-.mute{color:var(--mute)}
-input,select,button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Hanken Grotesk",system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.page{display:flex;flex-direction:column;min-height:100dvh}
 
-/* sentence form */
-.say{font-size:clamp(18px,2.2vw,22px);line-height:2.1;max-width:62em;margin:0 0 4px}
-.say.small{font-size:17px;line-height:2.2;color:var(--mute)}
-.say input,.say select{border:0;border-bottom:2px solid currentColor;background:transparent;padding:0 2px;min-height:36px;border-radius:0;color:var(--ink);font-weight:600}
-.say select{-webkit-appearance:none;appearance:none;padding-right:16px;cursor:pointer;background:no-repeat right 2px center/9px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23888' stroke-width='1.6'/%3E%3C/svg%3E")}
-.say option{color:initial}
-.say input::placeholder{color:var(--mute);font-weight:400}
-.say input[type=number]{-moz-appearance:textfield}
-.say input::-webkit-outer-spin-button,.say input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+/* top bar */
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;padding:12px max(16px,2vw);border-bottom:1px solid var(--rule);position:relative;z-index:3;background:var(--bg)}
+.logo{font-weight:700;font-size:17px;letter-spacing:-.01em;white-space:nowrap}
+.fields{display:flex;flex-wrap:wrap;border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.fd{display:flex;flex-direction:column;padding:6px 14px 7px;border-left:1px solid var(--rule);justify-content:center}
+.fd:first-child{border-left:0}
+.fd:focus-within{background:var(--hover)}
+.fd span{font-size:11.5px;color:var(--mute);letter-spacing:.01em}
+.fd input,.fd select{border:0;background:transparent;padding:0;font-size:15px;font-weight:600;min-height:24px;outline:0}
+.fd select{-webkit-appearance:none;appearance:none;padding-right:14px;cursor:pointer;background:no-repeat right 0 center/8px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23999' stroke-width='1.6'/%3E%3C/svg%3E")}
+.fd option{color:initial}
+.fd input::-webkit-outer-spin-button,.fd input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.fd input[type=number]{-moz-appearance:textfield}
+.fd input::placeholder{color:var(--faint);font-weight:500}
 
-/* map */
-.zones{display:flex;flex-wrap:wrap;gap:4px 18px;margin:28px 0 8px;font-size:15px}
-.zones button{all:unset;cursor:pointer;color:var(--link);padding:6px 0}
-.zones button[aria-pressed=true]{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:4px}
-.map{position:relative;touch-action:manipulation}
-.map svg{display:block;width:100%;height:auto;cursor:crosshair;touch-action:none;user-select:none}
+/* stage */
+.stage{position:relative;flex:1;min-height:620px}
+.map{position:absolute;inset:0;background:var(--sea);overflow:hidden}
+.map svg{display:block;width:100%;height:100%;cursor:grab;touch-action:none;user-select:none}
 .map svg.drag{cursor:grabbing}
-.zbtn{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:4px;overflow:hidden;background:var(--bg)}
-.zbtn button{width:40px;height:40px;border:0;background:var(--bg);font-size:22px;line-height:1;cursor:pointer;color:var(--ink)}
-.zbtn button+button{border-top:1px solid var(--rule)}
-.zbtn button:hover{background:var(--land)}
-.zbtn button:disabled{color:var(--mute);cursor:default;background:var(--bg)}
-.map path{fill:var(--land);stroke:var(--bg);stroke-width:.6;vector-effect:non-scaling-stroke}
+.map path{fill:var(--land);stroke:var(--border);stroke-width:.6;vector-effect:non-scaling-stroke}
 .map path.on{fill:var(--landon)}
-.map circle{stroke:var(--bg)}
+.map circle{stroke:var(--land)}
 .map circle.ring{fill:none;stroke:var(--ink);pointer-events:none}
-.map text{fill:var(--ink);font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-linejoin:round;pointer-events:none}
-.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.3;padding:6px 9px;border-radius:4px;white-space:nowrap;transform:translate(-50%,calc(-100% - 14px));display:none}
-.key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;color:var(--mute);margin-top:8px}
-.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+.map text{fill:var(--ink);font-weight:600;paint-order:stroke;stroke:var(--land);stroke-linejoin:round;pointer-events:none}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.35;padding:6px 10px;border-radius:8px;white-space:nowrap;transform:translate(-50%,calc(-100% - 14px));display:none;z-index:2}
+.tip small{opacity:.7}
 
-/* below */
-.below{display:grid;gap:48px;margin-top:40px}
-@media(min-width:1000px){.below{grid-template-columns:minmax(0,1fr) 340px}}
-article{max-width:680px}
-.crumb{font-size:15px;color:var(--mute);margin-bottom:4px}
-.split{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:6px 0 8px;gap:2px}
-.split i{display:block;height:100%;background:var(--ink)}
-.legend{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px;color:var(--mute);margin-bottom:24px}
-.legend b{color:var(--ink);font-weight:600}
-.need{margin:10px 0 18px;max-width:420px}
-.nl{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
-.mb{position:relative;height:4px;background:var(--land);border-radius:2px;margin-top:6px}
-.mb.tall{height:8px;border-radius:4px}
-.mb i{position:absolute;inset:0 auto 0 0;background:var(--ink);border-radius:inherit}
-.mb s{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--c0)}
-.tot{margin:0}
-.tot b{font-size:22px}
-.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:20px 24px;margin:4px 0 24px}
-.st span{display:block;font-size:13px;color:var(--mute)}
-.st b{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
-.st small,.more small{font-size:13px;color:var(--mute);font-weight:400;margin-left:3px}
-.more{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px}
-.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;margin:0 0 24px;font-size:13px;text-align:center}
-.months div{padding:3px 0;border-radius:3px}
-.months span{display:block;color:var(--mute);font-size:12px}
-.months .ok{background:var(--land)}
-.lk{all:unset;cursor:pointer;color:var(--link)}
-.lk:hover{text-decoration:underline}
+.zones{position:absolute;top:16px;left:var(--il);right:var(--ir);display:flex;justify-content:center;pointer-events:none}
+.zones div{display:flex;background:var(--bg);border-radius:999px;box-shadow:var(--shadow);padding:3px;pointer-events:auto;overflow-x:auto;max-width:100%}
+.zones button{flex:none;border:0;background:none;border-radius:999px;padding:6px 12px;font-size:13px;color:var(--mute);cursor:pointer;white-space:nowrap}
+.zones button:hover{color:var(--ink)}
+.zones button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.zbtn{position:absolute;right:calc(var(--ir) + 0px);bottom:16px;display:flex;flex-direction:column;background:var(--bg);border-radius:10px;box-shadow:var(--shadow);overflow:hidden}
+.zbtn button{width:38px;height:38px;border:0;background:none;font-size:19px;line-height:1;cursor:pointer}
+.zbtn button+button{border-top:1px solid var(--rule)}
+.zbtn button:hover{background:var(--hover)}
+.zbtn button:disabled{color:var(--faint);cursor:default;background:none}
+.key{position:absolute;left:var(--il);bottom:16px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mute);background:var(--bg);border-radius:999px;padding:6px 14px;box-shadow:var(--shadow)}
+.key i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
 
-.ctl{display:flex;gap:16px;align-items:center;font-size:15px;margin-bottom:8px}
-.ctl button{all:unset;cursor:pointer;color:var(--link)}
-.ctl button[aria-pressed=true]{color:var(--ink);font-weight:600}
-.ctl select{margin-left:auto;border:0;background:transparent;color:var(--ink);font-size:15px;cursor:pointer}
-aside>input{width:100%;border:0;border-bottom:1px solid var(--rule);background:transparent;padding:6px 0;font-size:16px;margin-bottom:8px}
-.avgh{font-size:12px;color:var(--mute);display:none;margin:0 0 2px}
-.avgh.show{display:block}
-.big{font-size:clamp(26px,3.4vw,34px);line-height:1.2;margin:0 0 6px;font-weight:700;letter-spacing:-.01em}
-.big span{font-weight:400;color:var(--mute);font-size:.6em;letter-spacing:0}
-ol{list-style:none;margin:0;padding:0;max-height:min(70vh,760px);overflow-y:auto}
-ol li{display:flex;align-items:center;gap:8px}
-ol li input{width:17px;height:17px;margin:0;flex:none}
-ol li button{all:unset;cursor:pointer;flex:1;display:flex;justify-content:space-between;gap:12px;padding:5px 6px;border-radius:3px;font-size:16px}
-ol li button:hover{background:var(--land)}
-ol li button.on{background:var(--landon)}
-ol li button:focus-visible{outline:2px solid var(--link)}
-ol li small{color:var(--mute);font-size:14px;margin-left:6px}
-ol li b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-ol li.avg button{font-weight:600}
+.panel{position:absolute;top:16px;bottom:16px;background:var(--bg);border-radius:16px;box-shadow:var(--shadow);overflow:auto;z-index:1}
+.card{left:16px;width:360px;padding:22px 22px 24px}
+.rank{right:16px;width:290px;display:flex;flex-direction:column;padding:14px 0 6px;overflow:hidden}
 
-footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--rule);font-size:15px;color:var(--mute);max-width:760px}
-footer summary{cursor:pointer;color:var(--ink);min-height:32px}
-footer ul{margin:0 0 12px;padding-left:18px}
+/* card */
+.crumb{font-size:13px;color:var(--mute)}
+.card h2{font-size:28px;line-height:1.1;font-weight:700;letter-spacing:-.02em;margin:2px 0 18px}
+.yrs{font-size:44px;line-height:1;font-weight:600;letter-spacing:-.03em}
+.yrs span{font-size:15px;font-weight:500;color:var(--mute);letter-spacing:0;margin-left:6px}
+.bar2{height:6px;background:var(--track);border-radius:3px;margin:16px 0 6px;overflow:hidden}
+.bar2 i{display:block;height:100%;background:var(--ink);border-radius:3px}
+.nl{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.sec{margin-top:26px}
+.sec h3{font-size:12px;font-weight:500;color:var(--mute);margin:0 0 10px}
+.tot{font-size:22px;font-weight:600;letter-spacing:-.01em}
+.tot span{font-size:13px;color:var(--mute);font-weight:500;margin-left:4px}
+.split{display:flex;height:6px;gap:2px;margin:10px 0 12px}
+.split i{border-radius:2px;background:var(--ink)}
+.parts{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;font-size:13px}
+.parts div{display:flex;justify-content:space-between;color:var(--mute)}
+.parts b{color:var(--ink);font-weight:600}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:end;height:74px;gap:3px}
+.months div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:10.5px;color:var(--mute)}
+.months i{display:block;border-radius:3px 3px 0 0;background:var(--track);margin-bottom:4px}
+.months .ok i{background:var(--c2)}
+.months b{display:block;font-weight:600;color:var(--ink);font-size:11px;margin-bottom:3px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.st span{display:block;font-size:12px;color:var(--mute)}
+.st b{display:block;font-size:22px;font-weight:600;letter-spacing:-.01em;margin-top:1px}
+.st small{font-size:12px;color:var(--mute);font-weight:500;margin-left:3px}
+.mb{position:relative;height:3px;background:var(--track);border-radius:2px;margin-top:6px}
+.mb i{position:absolute;inset:0 auto 0 0;background:var(--ink);border-radius:2px}
+.mb s{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--c0);border-radius:1px}
+.more{display:flex;flex-wrap:wrap;gap:6px}
+.more button{border:1px solid var(--rule);background:none;border-radius:999px;padding:4px 11px;font-size:13px;cursor:pointer}
+.more button:hover{background:var(--hover)}
+.more small{color:var(--mute);margin-left:5px}
+
+/* ranking */
+.rh{display:flex;align-items:center;gap:4px;padding:0 14px 10px}
+.rh button{border:0;background:none;padding:4px 8px;border-radius:999px;font-size:13px;color:var(--mute);cursor:pointer}
+.rh button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.rh select{margin-left:auto;border:0;background:none;font-size:13px;color:var(--mute);cursor:pointer;padding:4px 0}
+.rank input[type=search]{margin:0 14px 6px;padding:8px 12px;border:0;border-radius:10px;background:var(--hover);font-size:14px;outline:0}
+.rank ol{list-style:none;margin:0;padding:0 6px;overflow-y:auto;flex:1}
+.rank li{display:flex;align-items:center;gap:6px}
+.rank li input{width:15px;height:15px;margin:0 0 0 8px;flex:none;accent-color:var(--ink)}
+.rank li button{flex:1;display:flex;justify-content:space-between;align-items:baseline;gap:10px;border:0;background:none;padding:7px 8px;border-radius:8px;font-size:14px;text-align:left;cursor:pointer}
+.rank li button:hover{background:var(--hover)}
+.rank li button.on{background:var(--ink);color:var(--bg)}
+.rank li button.on small{color:inherit;opacity:.7}
+.rank li small{color:var(--mute);font-size:12px;margin-left:6px}
+.rank li b{font-weight:600;white-space:nowrap;font-size:13px}
+.rank li i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.rank li.avg button{font-weight:600}
+
+footer{padding:18px max(16px,2vw) 28px;font-size:13px;color:var(--mute);border-top:1px solid var(--rule)}
+footer summary{cursor:pointer;color:var(--ink);width:max-content}
+footer ul{max-width:720px;padding-left:18px;margin:10px 0}
 footer li{margin-bottom:4px}
-textarea{width:100%;min-height:110px;font:14px/1.5 inherit;color:var(--ink);background:var(--land);border:0;margin-top:8px;display:none}
+footer a{color:inherit}
+
+@media(min-width:960px){:root{--il:392px;--ir:322px}}
+@media(max-width:959px){
+  :root{--il:12px;--ir:12px}
+  .stage{min-height:0;display:flex;flex-direction:column}
+  .map{position:relative;height:min(58vh,92vw);min-height:300px}
+  .fields{display:grid;grid-template-columns:repeat(3,1fr);width:100%}
+  .fd{border-left:0;border-top:1px solid var(--rule)}.fd:nth-child(-n+3){border-top:0}.fd:not(:nth-child(3n+1)){border-left:1px solid var(--rule)}
+  .fd:last-child{grid-column:span 2}
+  .zones{top:10px}.zbtn{bottom:12px}.key{bottom:12px;font-size:11px;padding:5px 10px;max-width:calc(100% - 80px)}
+  .panel{position:static;box-shadow:none;border-radius:0;width:auto;overflow:visible}
+  .card{padding:20px 16px;border-bottom:1px solid var(--rule)}
+  .rank{padding:16px 0}.rank ol{max-height:60vh}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<main>
-<h1>Where can I quit</h1>
+<div class="page">
+<header class="bar">
+  <div class="logo">Where can I quit</div>
+  <form class="fields" id="f" autocomplete="off">
+    <label class="fd"><span>Savings</span><input id="sav" type="text" inputmode="numeric"></label>
+    <label class="fd"><span>Age</span><input id="age" type="number" min="16" max="100"></label>
+    <label class="fd"><span>People</span><input id="hh" type="number" min="1" max="8"></label>
+    <label class="fd"><span>Lifestyle</span><select id="ls"><option value="frugal">Frugal</option><option value="comfortable">Comfortable</option><option value="luxury">Luxury</option></select></label>
+    <label class="fd"><span>Car</span><select id="car"><option value="0">No</option><option value="1">Yes</option></select></label>
+    <label class="fd"><span>Return %</span><input id="ret" type="number" step="0.5"></label>
+    <label class="fd"><span>Inflation %</span><input id="inf" type="number" step="0.5"></label>
+    <label class="fd"><span>Until age</span><input id="to" type="number" min="17" max="110"></label>
+    <label class="fd"><span>I spend / mo</span><input id="spend" type="text" inputmode="numeric" placeholder="Optional"></label>
+    <label class="fd"><span>I live in</span><select id="home"></select></label>
+  </form>
+</header>
 
-<form id="f" autocomplete="off">
-  <p class="say">I have $<input id="sav" type="text" inputmode="numeric" aria-label="Savings in US dollars"> saved. I'm <input id="age" type="number" min="16" max="100" aria-label="Age">, in a household of <input id="hh" type="number" min="1" max="8" aria-label="People in household">, and I'd live <select id="ls" aria-label="Lifestyle"><option value="frugal">frugally</option><option value="comfortable">comfortably</option><option value="luxury">in some luxury</option></select> <select id="car" aria-label="Car"><option value="0">without a car</option><option value="1">with a car</option></select>.</p>
-  <p class="say small">I expect <input id="ret" type="number" step="0.5" aria-label="Annual return">% returns and <input id="inf" type="number" step="0.5" aria-label="Inflation">% inflation, and need the money to last until I'm <input id="to" type="number" min="17" max="110" aria-label="Plan until age">. I currently spend $<input id="spend" type="text" inputmode="numeric" placeholder="…" aria-label="Current monthly spending"> a month in <select id="home" aria-label="Current city"></select>.</p>
-</form>
-
-<div class="zones" id="zones"></div>
-<div class="map" id="map">
-  <svg id="svg" role="img" aria-label="World map of cities coloured by how long your savings would last"><g id="land"></g><g id="dots"></g><g id="over"></g></svg>
-  <div class="tip" id="tip"></div>
-  <div class="zbtn"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button></div>
-</div>
-<div class="key" id="key"></div>
-
-<div class="below">
-  <article id="art"></article>
-  <aside>
-    <div class="ctl"><span role="group" aria-label="Show" id="mode" style="display:flex;gap:14px"><button type="button" data-v="city">Cities</button><button type="button" data-v="country">Countries</button></span><select id="sort" aria-label="Sort by"><option value="y">longest first</option><option value="cost">cheapest</option><option value="pm">cleanest air</option><option value="saf">safest</option><option value="tl">warmest winter</option><option value="life">longest lives</option></select></div>
-    <input id="q" type="search" placeholder="Find" aria-label="Find a city or country">
-    <div class="avgh" id="avgh">avg</div>
+<div class="stage">
+  <div class="map" id="map">
+    <svg id="svg" role="img" aria-label="World map of cities coloured by how long your savings would last"><g id="land"></g><g id="dots"></g><g id="over"></g></svg>
+    <div class="tip" id="tip"></div>
+    <div class="zones"><div id="zones"></div></div>
+    <div class="zbtn"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button></div>
+    <div class="key" id="key"></div>
+  </div>
+  <section class="panel card" id="art" aria-live="polite"></section>
+  <aside class="panel rank">
+    <div class="rh"><span role="group" aria-label="Show" id="mode" style="display:flex;gap:2px"><button type="button" data-v="city">Cities</button><button type="button" data-v="country">Countries</button></span><select id="sort" aria-label="Sort by"><option value="y">Longest first</option><option value="cost">Cheapest</option><option value="pm">Cleanest air</option><option value="saf">Safest</option><option value="tl">Warmest winter</option><option value="life">Longest lives</option></select></div>
+    <input id="q" type="search" placeholder="Search" aria-label="Find a city or country">
     <ol id="list"></ol>
   </aside>
 </div>
@@ -153,7 +192,7 @@ textarea{width:100%;min-height:110px;font:14px/1.5 inherit;color:var(--ink);back
   </details>
   <p><a href="https://github.com/Cabaretman/where-can-i-quit">Source</a></p>
 </footer>
-</main>
+</div>
 
 <script>
 {
@@ -163,10 +202,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const usd = v => '$' + Math.round(v).toLocaleString('en-US');
 const usdS = v => v >= 1e6 ? '$' + (Math.round(v / 1e5) / 10) + 'M' : '$' + Math.round(v / 1e3) + 'k';
-const usdK = v => v >= 1e6 ? '$' + (Math.round(v / 1e5) / 10) + ' million' : '$' + (Math.round(v / 1e3)).toLocaleString('en-US') + ',000';
-const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-const WORD = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
-const list = a => a.length < 2 ? a.join('') : a.slice(0,-1).join(', ') + ' and ' + a[a.length-1];
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
 // data
 const CK = ['cc','name','num','region','hc','hcCost','life','docs','uhc','gas','car','ins','drive','hdi'];
@@ -181,7 +217,6 @@ const cities = D.cities.map(a => { const o = {}; VK.forEach((k,i) => o[k] = a[i]
 const NUMV = ['pop','r1','r3','ci','pm','saf','tl','th','rain','lat'];
 const NUMC = ['hcCost','life','docs','uhc','gas','car','ins','hdi'];
 const mean = (arr, k) => arr.reduce((s,o) => s + o[k], 0) / arr.length;
-const AVG = {saf: mean(cities,'saf')};
 
 const cityPlace = v => ({kind:'city', id:v.id, name:v.name, sub:C[v.cc].name, c:C[v.cc], v, ccs:[v.cc]});
 function countryPlace(cc){
@@ -189,10 +224,10 @@ function countryPlace(cc){
   return {kind:'country', id:'country-' + cc.toLowerCase(), name:c.name, sub:c.cities.length > 1 ? c.cities.length + ' cities' : c.cities[0].name, c, v, list:c.cities, ccs:[cc]};
 }
 function multiPlace(ccs){
-  const ps = ccs.map(countryPlace), v = {}, c = {hc:'', drive:''};
+  const ps = ccs.map(countryPlace), v = {}, c = {};
   NUMV.forEach(k => v[k] = mean(ps.map(p => p.v), k));
   NUMC.forEach(k => c[k] = mean(ps.map(p => p.c), k));
-  return {kind:'multi', id:'multi', name:list(ps.map(p => p.name)), c, v, list:ps, ccs};
+  return {kind:'multi', id:'multi', name:ps.map(p => p.name).join(' + '), c, v, list:ps, ccs};
 }
 function byId(id){
   if (!id) return null;
@@ -207,7 +242,7 @@ let S = {...DEF};
 try { Object.assign(S, JSON.parse(localStorage.getItem('wciq.v2') || '{}')); } catch(e) {}
 const save = () => { try { localStorage.setItem('wciq.v2', JSON.stringify(S)); } catch(e) {} };
 const num = (v, d) => { const n = parseFloat(String(v).replace(/[^0-9.\-]/g, '')); return isFinite(n) ? n : d; };
-const grp = v => { const n = num(v, NaN); return isFinite(n) ? Math.round(n).toLocaleString('en-US') : ''; };
+const grp = v => { const n = num(v, NaN); return isFinite(n) ? '$' + Math.round(n).toLocaleString('en-US') : ''; };
 let sel = null, multi = new Set();
 
 // model
@@ -245,70 +280,76 @@ function years(M, F){
   return -Math.log(1 - F.B * F.rr / M) / Math.log(1 + F.rr) / 12;
 }
 const need = (M, F) => Math.abs(F.rr) < 1e-9 ? M * F.N : M * (1 - Math.pow(1 + F.rr, -F.N)) / F.rr;
-const safe = F => Math.abs(F.rr) < 1e-9 ? F.B / F.N : F.B * F.rr / (1 - Math.pow(1 + F.rr, -F.N));
-const yShort = y => !isFinite(y) ? 'forever' : y >= 100 ? '100+ yrs' : (y < 10 ? y.toFixed(1) : Math.round(y)) + ' yrs';
+const yShort = y => !isFinite(y) ? '∞' : y >= 100 ? '100+' : (y < 10 ? y.toFixed(1) : Math.round(y)) + ' yrs';
 const band = (y, F) => !isFinite(y) ? 3 : F.age + y >= F.to ? 2 : F.age + y >= F.to - 15 ? 1 : 0;
 
 // controls
 const ccSorted = Object.values(C).sort((a,b) => a.name.localeCompare(b.name));
 $('#home').innerHTML = ccSorted.map(c => `<optgroup label="${esc(c.name)}">${c.cities.map(v => `<option value="${v.id}">${esc(v.name)}</option>`).join('')}</optgroup>`).join('');
 const fields = ['sav','age','hh','ls','car','ret','inf','to','spend','home'];
-const ZONES = [['all','World',null],['am','Americas',['North America','Latin America']],['eu','Europe',['Europe']],['mea','Middle East and Africa',['Middle East','Africa']],['as','Asia',['South Asia','East Asia','Southeast Asia','Central Asia']],['oc','Australia and New Zealand',['Oceania']]];
+const ZONES = [['all','World',null],['am','Americas',['North America','Latin America']],['eu','Europe',['Europe']],['mea','Africa & Middle East',['Middle East','Africa']],['as','Asia',['South Asia','East Asia','Southeast Asia','Central Asia']],['oc','Oceania',['Oceania']]];
 const zoneOf = cc => (ZONES.find(z => z[2] && z[2].includes(C[cc].region)) || ZONES[0])[0];
 $('#zones').innerHTML = ZONES.map(([k,l]) => `<button type="button" data-z="${k}">${l}</button>`).join('');
 const meas = document.createElement('canvas').getContext('2d');
 function fit(el){
   const cs = getComputedStyle(el); meas.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
   const t = el.tagName === 'SELECT' ? el.options[el.selectedIndex]?.text || '' : el.value || el.placeholder || ' ';
-  el.style.width = Math.ceil(meas.measureText(t).width + (el.tagName === 'SELECT' ? 22 : 8)) + 'px';
+  el.style.width = Math.ceil(meas.measureText(t).width + (el.tagName === 'SELECT' ? 16 : 4)) + 'px';
 }
-const fitAll = () => document.querySelectorAll('.say input,.say select').forEach(fit);
+const fitAll = () => document.querySelectorAll('.fd input,.fd select').forEach(fit);
 function toForm(){
   fields.forEach(k => $('#'+k).value = (k === 'sav' || k === 'spend') ? grp(S[k]) : S[k]);
-  fitAll();
-  $('#sort').value = S.sort;
+  $('#sort').value = S.sort; fitAll();
   document.querySelectorAll('#mode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === S.mode));
   document.querySelectorAll('#zones button').forEach(b => b.setAttribute('aria-pressed', b.dataset.z === S.zone));
 }
 
 // map
 const svg = $('#svg');
-svg.setAttribute('viewBox', `0 0 ${MAP.w} ${MAP.h}`);
 $('#land').innerHTML = MAP.land.map(([n,d]) => `<path d="${d}" data-n="${n}"/>`).join('');
 let vb = [0, 0, MAP.w, MAP.h], anim = 0;
-const pxPerUnit = () => (svg.clientWidth || 1000) / vb[2];
+const W = () => svg.clientWidth || 1000, H = () => svg.clientHeight || 500;
+const pxPerUnit = () => W() / vb[2];
+function insets(){
+  const wide = innerWidth >= 960;
+  return wide ? {l: 392, r: 322, t: 64, b: 56} : {l: 12, r: 12, t: 52, b: 48};
+}
+function fitBox(bx, by, bw, bh){
+  const ins = insets(), fw = Math.max(50, W() - ins.l - ins.r), fh = Math.max(50, H() - ins.t - ins.b);
+  const s = Math.min(fw / bw, fh / bh), vw = W() / s, vh = H() / s;
+  return [bx - (ins.l + (fw - bw * s) / 2) / s, by - (ins.t + (fh - bh * s) / 2) / s, vw, vh];
+}
+const worldBox = () => fitBox(0, 0, MAP.w, MAP.h);
 function zoneBox(z){
   const zz = ZONES.find(a => a[0] === z);
-  if (!zz || !zz[2]) return [0, 0, MAP.w, MAP.h];
+  if (!zz || !zz[2]) return worldBox();
   const pts = cities.filter(v => zz[2].includes(C[v.cc].region));
-  let x0 = Math.min(...pts.map(v => v.x)) - 30, x1 = Math.max(...pts.map(v => v.x)) + 30, y0 = Math.min(...pts.map(v => v.y)) - 30, y1 = Math.max(...pts.map(v => v.y)) + 30;
-  const ar = MAP.w / MAP.h, w = x1 - x0, h = y1 - y0;
-  if (w / h > ar) { const nh = w / ar; y0 -= (nh - h) / 2; y1 = y0 + nh; } else { const nw = h * ar; x0 -= (nw - w) / 2; x1 = x0 + nw; }
-  return [x0, y0, x1 - x0, y1 - y0];
+  const x0 = Math.min(...pts.map(v => v.x)) - 15, x1 = Math.max(...pts.map(v => v.x)) + 15, y0 = Math.min(...pts.map(v => v.y)) - 15, y1 = Math.max(...pts.map(v => v.y)) + 15;
+  return fitBox(x0, y0, x1 - x0, y1 - y0);
+}
+const MINW = 40;
+function clampVB(b){
+  const maxW = worldBox()[2] * 1.05;
+  let [x, y, w] = b; w = Math.min(maxW, Math.max(MINW, w)); const h = w * H() / W();
+  const cx = Math.min(MAP.w, Math.max(0, x + w / 2)), cy = Math.min(MAP.h, Math.max(0, y + h / 2));
+  return [cx - w / 2, cy - h / 2, w, h];
 }
 function setVB(b){ vb = b; svg.setAttribute('viewBox', b.join(' ')); drawDots(); zoomButtons(); }
-const MINW = 50;
-function clampVB(b){
-  let [x, y, w] = b; w = Math.min(MAP.w, Math.max(MINW, w)); const h = w * MAP.h / MAP.w;
-  x = Math.min(MAP.w - w * .5, Math.max(-w * .5, x)); y = Math.min(MAP.h - h * .5, Math.max(-h * .5, y));
-  if (w >= MAP.w) { x = 0; y = 0; }
-  return [x, y, w, h];
-}
 function animateTo(to){
-  const from = vb.slice(), t0 = performance.now(), dur = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 400;
+  const from = vb.slice(), t0 = performance.now(), dur = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 450;
   cancelAnimationFrame(anim);
   const step = t => { const e = dur ? Math.min(1, (t - t0) / dur) : 1, k = e < .5 ? 2 * e * e : 1 - Math.pow(-2 * e + 2, 2) / 2;
     setVB(from.map((a,i) => a + (to[i] - a) * k)); if (e < 1) anim = requestAnimationFrame(step); };
   anim = requestAnimationFrame(step);
 }
 const zoomTo = z => animateTo(zoneBox(z));
-const focusCity = v => { const w = 110; animateTo(clampVB([v.x - w / 2, v.y - w * MAP.h / MAP.w / 2, w])); };
+const focusCity = v => animateTo(fitBox(v.x - 45, v.y - 25, 90, 50));
 function zoomAt(f, cx, cy){
-  const w = Math.min(MAP.w, Math.max(MINW, vb[2] * f)), r = w / vb[2];
-  return clampVB([cx - (cx - vb[0]) * r, cy - (cy - vb[1]) * r, w]);
+  const b = clampVB([0, 0, vb[2] * f]), r = b[2] / vb[2];
+  return clampVB([cx - (cx - vb[0]) * r, cy - (cy - vb[1]) * r, b[2]]);
 }
 function toSvg(x, y){ const pt = svg.createSVGPoint(); pt.x = x; pt.y = y; return pt.matrixTransform(svg.getScreenCTM().inverse()); }
-function zoomButtons(){ $('#zin').disabled = vb[2] <= MINW + .5; $('#zout').disabled = vb[2] >= MAP.w - .5; }
+function zoomButtons(){ $('#zin').disabled = vb[2] <= MINW + .5; $('#zout').disabled = vb[2] >= worldBox()[2] * 1.05 - .5; }
 $('#zin').addEventListener('click', () => animateTo(zoomAt(.5, vb[0] + vb[2] / 2, vb[1] + vb[3] / 2)));
 $('#zout').addEventListener('click', () => animateTo(zoomAt(2, vb[0] + vb[2] / 2, vb[1] + vb[3] / 2)));
 svg.addEventListener('wheel', e => {
@@ -317,24 +358,20 @@ svg.addEventListener('wheel', e => {
   const q = toSvg(e.clientX, e.clientY); setVB(zoomAt(Math.exp(e.deltaY * .003), q.x, q.y));
 }, {passive: false});
 const ptrs = new Map(); let drag = null, moved = false;
-svg.addEventListener('pointerdown', e => {
-  svg.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, {x: e.clientX, y: e.clientY}); cancelAnimationFrame(anim);
-  moved = false; drag = {vb: vb.slice(), pts: new Map(ptrs)};
-});
+svg.addEventListener('pointerdown', e => { svg.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, {x: e.clientX, y: e.clientY}); cancelAnimationFrame(anim); moved = false; drag = {vb: vb.slice(), pts: new Map(ptrs)}; });
 svg.addEventListener('pointerup', e => { ptrs.delete(e.pointerId); svg.classList.remove('drag'); drag = ptrs.size ? {vb: vb.slice(), pts: new Map(ptrs)} : null; });
 svg.addEventListener('pointercancel', e => { ptrs.delete(e.pointerId); drag = null; svg.classList.remove('drag'); });
 function panPinch(e){
   if (!drag || !ptrs.has(e.pointerId)) return false;
   ptrs.set(e.pointerId, {x: e.clientX, y: e.clientY});
-  const ids = [...drag.pts.keys()].filter(id => ptrs.has(id)), ppu = svg.clientWidth / drag.vb[2];
+  const ids = [...drag.pts.keys()].filter(id => ptrs.has(id)), ppu = W() / drag.vb[2];
   if (ids.length >= 2) {
     const [a0, b0] = ids.slice(0,2).map(id => drag.pts.get(id)), [a1, b1] = ids.slice(0,2).map(id => ptrs.get(id));
     const d0 = Math.hypot(a0.x - b0.x, a0.y - b0.y), d1 = Math.hypot(a1.x - b1.x, a1.y - b1.y);
     if (!d0 || !d1) return true;
     const r = svg.getBoundingClientRect(), m0 = {x: (a0.x + b0.x) / 2 - r.left, y: (a0.y + b0.y) / 2 - r.top}, m1 = {x: (a1.x + b1.x) / 2 - r.left, y: (a1.y + b1.y) / 2 - r.top};
-    const w = Math.min(MAP.w, Math.max(MINW, drag.vb[2] * d0 / d1)), ppu1 = svg.clientWidth / w;
-    const ax = drag.vb[0] + m0.x / ppu, ay = drag.vb[1] + m0.y / ppu;
-    moved = true; setVB(clampVB([ax - m1.x / ppu1, ay - m1.y / ppu1, w])); return true;
+    const w = clampVB([0, 0, drag.vb[2] * d0 / d1])[2], ppu1 = W() / w;
+    moved = true; setVB(clampVB([drag.vb[0] + m0.x / ppu - m1.x / ppu1, drag.vb[1] + m0.y / ppu - m1.y / ppu1, w])); return true;
   }
   const p0 = drag.pts.get(e.pointerId), dx = e.clientX - p0.x, dy = e.clientY - p0.y;
   if (!moved && Math.hypot(dx, dy) < 5) return false;
@@ -343,22 +380,20 @@ function panPinch(e){
 }
 let yrsById = {}, hover = null;
 function drawDots(){
-  const s = 1 / pxPerUnit(), F = fin(), selId = sel && sel.kind === 'city' ? sel.id : null;
-  $('#dots').innerHTML = cities.map(v => `<circle cx="${v.x}" cy="${v.y}" r="${(v.id === selId ? 7 : svg.clientWidth < 600 ? 3 : 4.5) * s}" stroke-width="${1.2 * s}" fill="var(--c${band(yrsById[v.id], F)})"/>`).join('');
+  const s = 1 / pxPerUnit(), F = fin(), selId = sel && sel.kind === 'city' ? sel.id : null, small = W() < 600;
+  $('#dots').innerHTML = cities.map(v => `<circle cx="${v.x}" cy="${v.y}" r="${(small ? 3 : 4) * s}" stroke-width="${1.2 * s}" fill="var(--c${band(yrsById[v.id], F)})"/>`).join('');
   let over = '';
-  const label = (v, bold) => {
-    const fs = 14 * s, right = v.x < vb[0] + vb[2] * .82;
-    return `<text x="${v.x + (right ? 10 : -10) * s}" y="${v.y + fs * .35}" font-size="${fs}" stroke-width="${3.5 * s}" text-anchor="${right ? 'start' : 'end'}" ${bold ? '' : 'style="font-weight:500"'}>${esc(v.name)}</text>`;
-  };
-  if (selId) { const v = cities.find(o => o.id === selId); over += `<circle class="ring" cx="${v.x}" cy="${v.y}" r="${10 * s}" stroke-width="${2 * s}"/>` + label(v, true); }
-  if (hover && hover.id !== selId) over += `<circle class="ring" cx="${hover.x}" cy="${hover.y}" r="${8 * s}" stroke-width="${1.5 * s}"/>`;
+  if (selId) {
+    const v = cities.find(o => o.id === selId), fs = 13 * s;
+    over += `<circle class="ring" cx="${v.x}" cy="${v.y}" r="${8 * s}" stroke-width="${2 * s}"/><text x="${v.x + 13 * s}" y="${v.y + fs * .35}" font-size="${fs}" stroke-width="${4 * s}">${esc(v.name)}</text>`;
+  }
+  if (hover && hover.id !== selId) over += `<circle class="ring" cx="${hover.x}" cy="${hover.y}" r="${7 * s}" stroke-width="${1.5 * s}"/>`;
   $('#over').innerHTML = over;
   const on = new Set(sel ? sel.ccs.map(cc => C[cc].num) : []);
   document.querySelectorAll('#land path').forEach(p => p.classList.toggle('on', on.has(p.dataset.n)));
 }
 function nearest(e){
-  const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
-  const q = pt.matrixTransform(svg.getScreenCTM().inverse()), lim = (e.pointerType === 'touch' ? 34 : 24) / pxPerUnit();
+  const q = toSvg(e.clientX, e.clientY), lim = (e.pointerType === 'touch' ? 30 : 22) / pxPerUnit();
   let best = null, bd = lim;
   for (const v of cities) { const d = Math.hypot(v.x - q.x, v.y - q.y); if (d < bd) { bd = d; best = v; } }
   return best;
@@ -368,83 +403,67 @@ svg.addEventListener('pointermove', e => {
   if (panPinch(e)) { tip.style.display = 'none'; if (hover) { hover = null; drawDots(); } return; }
   const v = nearest(e);
   if (v !== hover) { hover = v; drawDots(); }
-  if (!v) { tip.style.display = 'none'; svg.style.cursor = 'crosshair'; return; }
+  if (!v) { tip.style.display = 'none'; svg.style.cursor = ''; return; }
   svg.style.cursor = 'pointer';
-  const r = $('#map').getBoundingClientRect(), sx = (v.x - vb[0]) * pxPerUnit(), sy = (v.y - vb[1]) * pxPerUnit(), y = yrsById[v.id];
-  tip.innerHTML = `<b>${esc(v.name)}</b>, ${esc(C[v.cc].name)}<br>${isFinite(y) ? yShort(y).replace('yrs','years') : 'never runs out'}`;
-  tip.style.display = 'block'; tip.style.left = Math.min(r.width - 100, Math.max(100, sx)) + 'px'; tip.style.top = sy + 'px';
+  const y = yrsById[v.id];
+  tip.innerHTML = `${esc(v.name)} <small>${isFinite(y) ? yShort(y) : '∞'}</small>`;
+  tip.style.display = 'block'; tip.style.left = (v.x - vb[0]) * pxPerUnit() + 'px'; tip.style.top = (v.y - vb[1]) * pxPerUnit() + 'px';
 });
 svg.addEventListener('pointerleave', () => { hover = null; tip.style.display = 'none'; drawDots(); });
 svg.addEventListener('click', e => { if (moved) { moved = false; return; } const v = nearest(e); if (v) select(cityPlace(v)); });
-const mapObs = new ResizeObserver(() => drawDots()); mapObs.observe(svg);
+let lastW = 0;
+const mapObs = new ResizeObserver(() => { if (Math.abs(W() - lastW) > 1) { lastW = W(); setVB(S.zone ? zoneBox(S.zone) : clampVB(vb)); } else drawDots(); });
+mapObs.observe(svg);
 
-// writing
-function monthRanges(mask){
-  if (mask.every(Boolean)) return 'all year';
-  const out = []; let start = mask.findIndex((m,i) => m && !mask[(i + 11) % 12]);
-  if (start < 0) return '';
-  for (let k = 0, i = start; k < 12; k++, i = (i + 1) % 12) {
-    if (mask[i] && !mask[(i + 11) % 12]) { let j = i; while (mask[(j + 1) % 12] && (j + 1) % 12 !== i) j = (j + 1) % 12; out.push(i === j ? MONTHS[i] : MONTHS[i] + ' to ' + MONTHS[j]); }
-  }
-  return list(out);
-}
+// card
 function temps(v){ const mid = (v.tl + v.th) / 2, amp = (v.th - v.tl) / 2, pk = v.lat >= 0 ? 6.5 : .5; return MONTHS.map((m,i) => mid + amp * Math.cos(2 * Math.PI * (i - pk) / 12)); }
-const link = (id, txt) => `<button type="button" class="lk" data-id="${id}">${esc(txt)}</button>`;
-const lc = s => s.replace(/^[A-Z](?=[a-z])/, ch => ch.toLowerCase());
-
 function write(F){
-  const p = sel, v = p.v, k = p.c, c = cost(p), y = years(c.total, F), o = c.o;
-  const end = F.age + y;
-  const head = !isFinite(y) ? 'Never runs out'
-    : `${y < 1 ? '<1 year' : y < 10 ? y.toFixed(1) + ' years' : Math.round(y) + ' years'}<span>${end >= 100 ? ', past age 100' : `, until age ${Math.floor(end)}`}</span>`;
-  const parts = [[`Rent ${c.beds}-bed`,o.rent],['Food',o.food],[S.car === '1' ? 'Car' : 'Transport',o.move],['Bills',o.bills],['Health',o.health],['Fun',o.fun],['Other',o.other]];
-  const T = temps(v), mask = T.map(t => t >= 15 && t <= 26);
+  const p = sel, v = p.v, k = p.c, c = cost(p), y = years(c.total, F), o = c.o, end = F.age + y;
   const nd = need(c.total, F), got = Math.min(1, F.B / nd);
-  const bar = (f, mark) => `<div class="mb"><i style="width:${Math.max(2, Math.min(100, f * 100))}%"></i>${mark != null ? `<s style="left:${mark * 100}%"></s>` : ''}</div>`;
-  const stat = (label, val, extra = '', tip = '') => `<div class="st"${tip ? ` title="${tip}"` : ''}><span>${label}</span><b>${val}</b>${extra}</div>`;
-  const yl = q => `<small>${yShort(yrsById[q.id])}</small>`;
+  const parts = [[`Rent`,o.rent],['Food',o.food],[S.car === '1' ? 'Car' : 'Transport',o.move],['Bills',o.bills],['Health',o.health],['Going out',o.fun],['Other',o.other]];
+  const T = temps(v), lo = Math.min(...T, 0), hi = Math.max(...T, 30);
+  const mb = (f, mark) => `<div class="mb"><i style="width:${Math.max(2, Math.min(100, f * 100))}%"></i>${mark != null ? `<s style="left:${mark * 100}%"></s>` : ''}</div>`;
+  const st = (l, val, bar = '', t = '') => `<div class="st"${t ? ` title="${t}"` : ''}><span>${l}</span><b>${val}</b>${bar}</div>`;
   let more = [];
-  if (p.kind === 'city') more = [...k.cities.filter(q => q.id !== p.id).map(q => link(q.id, q.name) + yl(q)), ...(k.cities.length > 1 ? [link(countryPlace(k.cc).id, 'All ' + k.name)] : [])];
-  else if (p.kind === 'country' && p.list.length > 1) more = p.list.map(q => link(q.id, q.name) + yl(q));
-  else if (p.kind === 'multi') more = p.list.map(q => link(q.id, q.name));
-
+  if (p.kind === 'city') more = [...k.cities.filter(q => q.id !== p.id).map(q => [q.id, q.name, yShort(yrsById[q.id])]), ...(k.cities.length > 1 ? [[countryPlace(k.cc).id, 'All of ' + k.name, '']] : [])];
+  else if (p.kind === 'country' && p.list.length > 1) more = p.list.map(q => [q.id, q.name, yShort(yrsById[q.id])]);
+  else if (p.kind === 'multi') more = p.list.map(q => [q.id, q.name, '']);
   $('#art').innerHTML =
-    `<div class="crumb">${p.kind === 'city' ? esc(k.name) : p.kind === 'country' ? esc(k.region) : 'Average'}</div>` +
-    `<h2>${esc(p.kind === 'multi' ? p.list.map(q => q.name).join(' + ') : p.name)}</h2>` +
-    `<p class="big">${head}</p>` +
-    `<div class="need"><div class="mb tall"><i style="width:${got * 100}%"></i></div><div class="nl"><span>${usdS(F.B)} saved</span><span>${got >= 1 ? `Enough for age ${F.to}` : `${usdS(nd)} needed for age ${F.to}`}</span></div></div>` +
-    `<p class="tot"><b>${usd(c.total)}</b> / month</p>` +
-    `<div class="split" aria-hidden="true">${parts.map(([l,val],i) => `<i style="flex:${val};opacity:${[.9,.6,.45,.35,.27,.2,.14][i]}" title="${l}: ${usd(val)}"></i>`).join('')}</div>` +
-    `<div class="legend">${parts.map(([l,val]) => `<span>${l} <b>${usd(val)}</b></span>`).join('')}</div>` +
-    `<div class="months" aria-label="Average °C by month">${T.map((t,i) => `<div class="${mask[i] ? 'ok' : ''}"><span>${MONTHS[i][0]}</span>${Math.round(t)}°</div>`).join('')}</div>` +
-    `<div class="stats">` +
-      stat('PM2.5', Math.round(v.pm), bar(v.pm / 60, 5 / 60), 'Yearly average in µg/m³. The red line is the WHO limit of 5.') +
-      stat('Safety', Math.round(v.saf), bar(v.saf / 100), 'Safety index from 0 to 100') +
-      stat('Rain', `${(Math.round(v.rain / 10) * 10).toLocaleString('en-US')}<small>mm</small>`, bar(v.rain / 3000), 'Rain per year') +
-      stat('Life exp.', k.life.toFixed(0), bar((k.life - 50) / 40)) +
-      stat('Health', `${usd(o.health)}<small>/mo</small>`) +
-      stat('Car', `${usd(carCost(p))}<small>/mo</small>`) +
+    `<div class="crumb">${p.kind === 'city' ? esc(k.name) : p.kind === 'country' ? (p.list.length > 1 ? 'Average of ' + p.list.length + ' cities' : esc(k.region)) : 'Average'}</div>` +
+    `<h2>${esc(p.name)}</h2>` +
+    `<div class="yrs">${!isFinite(y) ? 'Forever' : y < 1 ? '&lt;1 yr' : (y < 10 ? y.toFixed(1) : Math.round(y)) + ' yrs'}${isFinite(y) ? `<span>${end >= 100 ? 'past age 100' : 'until age ' + Math.floor(end)}</span>` : ''}</div>` +
+    `<div class="bar2"><i style="width:${got * 100}%"></i></div><div class="nl"><span>${usdS(F.B)} saved</span><span>${got >= 1 ? 'Enough for age ' + F.to : usdS(nd) + ' needed for age ' + F.to}</span></div>` +
+    `<div class="sec"><h3>Monthly cost</h3><div class="tot">${usd(c.total)}<span>${c.beds}-bed${ratio !== 1 ? ' · your spending' : ''}</span></div>` +
+      `<div class="split">${parts.map(([l,val],i) => `<i style="flex:${val};opacity:${[.92,.62,.46,.36,.28,.2,.14][i]}" title="${l}: ${usd(val)}"></i>`).join('')}</div>` +
+      `<div class="parts">${parts.map(([l,val]) => `<div><span>${l}</span><b>${usd(val)}</b></div>`).join('')}</div></div>` +
+    `<div class="sec"><h3>Temperature</h3><div class="months">${T.map((t,i) => `<div class="${t >= 15 && t <= 26 ? 'ok' : ''}" title="${MONTHS[i]}: about ${Math.round(t)}°C"><b>${Math.round(t)}°</b><i style="height:${Math.max(4, (t - lo) / (hi - lo) * 40)}px"></i>${MONTHS[i][0]}</div>`).join('')}</div></div>` +
+    `<div class="sec stats">` +
+      st('Air (PM2.5)', Math.round(v.pm), mb(v.pm / 60, 5 / 60), 'Yearly average in µg/m³. The red line is the WHO limit of 5.') +
+      st('Safety', Math.round(v.saf) + '<small>/100</small>', mb(v.saf / 100)) +
+      st('Life expectancy', k.life.toFixed(0), mb((k.life - 50) / 40)) +
+      st('Rain', (Math.round(v.rain / 10) * 10).toLocaleString('en-US') + '<small>mm</small>', mb(v.rain / 3000)) +
+      st('Health cover', usd(o.health) + '<small>/mo</small>') +
+      st('Car', usd(carCost(p)) + '<small>/mo</small>') +
     `</div>` +
-    (more.length ? `<div class="more">${more.join('')}</div>` : '');
+    (more.length ? `<div class="sec"><h3>${p.kind === 'city' ? 'Also in ' + esc(k.name) : 'Included'}</h3><div class="more">${more.map(([id,n,yy]) => `<button type="button" data-id="${id}">${esc(n)}${yy ? `<small>${yy}</small>` : ''}</button>`).join('')}</div></div>` : '');
 }
 
-// list
+// ranking
 const SORTF = {y:p => isFinite(p.y) ? p.y : 1e9, cost:p => -p.cost, pm:p => -p.v.pm, saf:p => p.v.saf, tl:p => p.v.tl, life:p => p.c.life};
-const SORTV = {y:p => yShort(p.y), cost:p => usd(p.cost), pm:p => Math.round(p.v.pm) + ' µg', saf:p => Math.round(p.v.saf), tl:p => Math.round(p.v.tl) + '°C', life:p => p.c.life.toFixed(1)};
+const SORTV = {y:p => yShort(p.y), cost:p => usd(p.cost), pm:p => Math.round(p.v.pm), saf:p => Math.round(p.v.saf), tl:p => Math.round(p.v.tl) + '°', life:p => p.c.life.toFixed(0)};
 function renderList(F){
-  const isC = S.mode === 'country', q = slug($('#q').value), zz = ZONES.find(z => z[0] === S.zone);
+  const isC = S.mode === 'country', q = slug($('#q').value), zz = ZONES.find(z => z[0] === S.zone) || ZONES[0];
   let rows = isC ? ccSorted.map(c => countryPlace(c.cc)) : cities.map(cityPlace);
   rows = rows.filter(p => (!zz[2] || zz[2].includes(p.c.region)) && (!q || slug(p.name + ' ' + p.c.name).includes(q)));
   rows.forEach(p => { p.cost = cost(p).total; p.y = years(p.cost, F); });
   const f = SORTF[S.sort]; rows.sort((a,b) => f(b) - f(a) || a.cost - b.cost);
-  $('#avgh').classList.toggle('show', isC);
   let html = '';
-  if (isC && multi.size > 1) { const m = multiPlace([...multi]); m.y = years(cost(m).total, F); html += `<li class="avg"><span style="width:17px"></span><button type="button" data-id="multi" class="${sel.kind === 'multi' ? 'on' : ''}"><span>${esc(m.list.map(q => q.name).join(' + '))}</span><b>${yShort(m.y)}</b></button></li>`; }
-  html += rows.map(p => `<li>${isC ? `<input type="checkbox" data-cc="${p.c.cc}" aria-label="Include ${esc(p.name)} in an average" ${multi.has(p.c.cc) ? 'checked' : ''}>` : ''}<button type="button" data-id="${p.id}" class="${sel.id === p.id ? 'on' : ''}"><span>${esc(p.name)}<small>${esc(p.sub)}</small></span><b>${SORTV[S.sort](p)}</b></button></li>`).join('');
-  $('#list').innerHTML = html || '<li class="mute">Nothing matches.</li>';
+  if (isC && multi.size > 1) { const m = multiPlace([...multi]); m.y = years(cost(m).total, F); html += `<li class="avg"><span style="width:23px;flex:none"></span><button type="button" data-id="multi" class="${sel.kind === 'multi' ? 'on' : ''}"><span>${esc(m.name)}</span><b>${yShort(m.y)}</b></button></li>`; }
+  html += rows.map(p => `<li>${isC ? `<input type="checkbox" data-cc="${p.c.cc}" aria-label="Average ${esc(p.name)} with other countries" title="Average" ${multi.has(p.c.cc) ? 'checked' : ''}>` : ''}<button type="button" data-id="${p.id}" class="${sel.id === p.id ? 'on' : ''}"><span><i style="background:var(--c${band(p.y, F)})"></i>${esc(p.name)}${isC ? '' : `<small>${esc(p.c.name)}</small>`}</span><b>${SORTV[S.sort](p)}</b></button></li>`).join('');
+  $('#list').innerHTML = html;
 }
 function renderKey(F){
-  $('#key').innerHTML = [`Runs out before ${F.to - 15}`, `Runs out before ${F.to}`, `Lasts until ${F.to}`, 'Never runs out'].map((l,i) => `<span><i style="background:var(--c${i})"></i>${l}</span>`).join('');
+  $('#key').innerHTML = [`Out before ${F.to - 15}`, `Out before ${F.to}`, `Lasts to ${F.to}`, 'Never runs out'].map((l,i) => `<span><i style="background:var(--c${i})"></i>${l}</span>`).join('');
 }
 
 function render(){
@@ -455,22 +474,22 @@ function render(){
   yrsById = {}; cities.forEach(v => yrsById[v.id] = years(cost(cityPlace(v)).total, F));
   renderKey(F); drawDots(); write(F); renderList(F); save();
 }
-function select(p, fromList){
+function select(p, zoom){
   if (!p) return; sel = p;
   if (p.kind !== 'multi') { S.sel = p.id; if (location.hash.slice(1) !== p.id) history.replaceState(null, '', '#' + p.id); }
-  if (fromList && p.kind === 'city') { if (p.v.x < vb[0] || p.v.x > vb[0] + vb[2] || p.v.y < vb[1] || p.v.y > vb[1] + vb[3]) { S.zone = zoneOf(p.v.cc); toForm(); zoomTo(S.zone); } }
+  if (zoom && p.kind === 'city') { S.zone = ''; toForm(); focusCity(p.v); }
   render();
-  if (fromList && innerWidth < 1000) $('#art').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  if (zoom && innerWidth < 960) $('#map').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
 }
 
 $('#f').addEventListener('input', e => {
   fields.forEach(k => S[k] = $('#'+k).value); fit(e.target);
-  if (e.target.id === 'home') { const v = cities.find(o => o.id === S.home); if (v) { focusCity(v); select(cityPlace(v)); return; } }
+  if (e.target.id === 'home') { const v = cities.find(o => o.id === S.home); if (v) { select(cityPlace(v), true); return; } }
   render();
 });
 $('#f').addEventListener('focusout', e => { if (e.target.id === 'sav' || e.target.id === 'spend') { e.target.value = grp(e.target.value); fit(e.target); } });
-if (document.fonts) document.fonts.ready.then(fitAll);
 $('#f').addEventListener('submit', e => e.preventDefault());
+if (document.fonts) document.fonts.ready.then(fitAll);
 $('#zones').addEventListener('click', e => { const b = e.target.closest('button[data-z]'); if (!b) return; S.zone = b.dataset.z; toForm(); zoomTo(S.zone); render(); });
 $('#mode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.mode = b.dataset.v; toForm(); render(); });
 $('#sort').addEventListener('change', e => { S.sort = e.target.value; render(); });
@@ -480,14 +499,13 @@ $('#list').addEventListener('click', e => {
   if (ck) { ck.checked ? multi.add(ck.dataset.cc) : multi.delete(ck.dataset.cc); if (multi.size > 1) select(multiPlace([...multi])); else { if (sel.kind === 'multi') sel = countryPlace(ck.dataset.cc); render(); } return; }
   const b = e.target.closest('button[data-id]'); if (b) select(byId(b.dataset.id), true);
 });
-$('#art').addEventListener('click', e => {
-  const b = e.target.closest('button[data-id]'); if (b) { select(byId(b.dataset.id), true); return; }
-});
-window.addEventListener('hashchange', () => { const p = byId(location.hash.slice(1)); if (p && p.id !== sel.id) select(p); });
+$('#art').addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if (b) select(byId(b.dataset.id), true); });
+window.addEventListener('hashchange', () => { const p = byId(location.hash.slice(1)); if (p && p.id !== sel.id) select(p, true); });
 
 toForm();
 sel = byId(location.hash.slice(1)) || byId(S.sel) || byId('lisbon');
-vb = zoneBox(S.zone); svg.setAttribute('viewBox', vb.join(' ')); zoomButtons();
+lastW = W(); vb = S.zone ? zoneBox(S.zone) : (sel.kind === 'city' ? fitBox(sel.v.x - 45, sel.v.y - 25, 90, 50) : worldBox());
+svg.setAttribute('viewBox', vb.join(' ')); zoomButtons();
 render();
 }
 </script>
