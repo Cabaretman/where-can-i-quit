@@ -1,7 +1,6 @@
 {
-  "name": "freedom-atlas",
+  "name": "where-can-i-quit",
   "private": true,
   "type": "module",
-  "scripts": { "build": "node build.mjs" },
-  "devDependencies": { "d3-geo": "3.1.1", "topojson-client": "3.1.0", "world-atlas": "2.0.2" }
+  "scripts": { "build": "node build.mjs" }
 }

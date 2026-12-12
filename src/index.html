@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Where can I quit</title>
-<meta name="claude:search" content="A calculator and world map showing how many years your savings would last if you stopped working in 236 cities across 91 countries, in US dollars. Enter savings, age, household and lifestyle, then compare cities or country averages, with cost breakdowns, climate, air quality, safety, healthcare and car costs. A retirement runway or FIRE planner, styled like a white annual report with vermilion accents.">
+<meta name="claude:search" content="A calculator showing how many years your savings would last if you stopped working in 236 cities across 91 countries, in US dollars. Enter savings, age, household and lifestyle, then compare cities or country averages, with cost breakdowns, climate, air quality, safety, healthcare and car costs. A retirement runway or FIRE planner.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
@@ -13,7 +13,6 @@
 --bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#111111,#f3eeeb);--mute:light-dark(#5e5a58,#a99f9a);
 --rule:light-dark(#e4e1df,#2e2522);--land:light-dark(#e9e7e5,#2a211e);--landsel:light-dark(#cfcac7,#4a3b35);
 --acc:#ff4a1c;--acc-ink:#111111;--field:light-dark(#f4f2f1,#1d1613);
---s0:light-dark(#ffd9cc,#5a2414);--s1:light-dark(#ffa385,#9a3418);--s2:light-dark(#ff6a3d,#e0481c);--s3:light-dark(#e03a0e,#ff7a50);--s4:light-dark(#8f1f04,#ffc2ad);
 --head:"Sofia Sans Condensed","Arial Narrow",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -66,17 +65,6 @@ details.more[open]{display:grid;gap:14px}
 .fig.big{background:var(--acc);color:var(--acc-ink);padding-left:16px}
 .fig.big span,.fig.big .k{color:var(--acc-ink)}
 
-.map{position:relative;margin-top:18px}
-.map svg{display:block;width:100%;height:auto}
-.map path{fill:var(--land);stroke:var(--bg);stroke-width:.5}
-.map path.sel{fill:var(--landsel)}
-.map circle{stroke:var(--bg);stroke-width:1;cursor:pointer}
-.map circle.on{stroke:var(--ink);stroke-width:2.5}
-.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;padding:6px 9px;border-radius:4px;white-space:nowrap;transform:translate(-50%,calc(-100% - 10px));display:none;z-index:2}
-.lg{display:flex;flex-wrap:wrap;width:100%}
-.lg>div{flex:1 1 0;min-width:56px}
-.lg i{display:block;height:12px;margin-right:2px}
-.lg span{display:block;font-size:13px;color:var(--mute);margin-top:4px}
 
 /* explorer */
 .alt{background:var(--field)}
@@ -179,11 +167,6 @@ textarea#copyout{width:100%;min-height:120px;font:14px/1.5 system-ui;display:non
         <label>Place<select id="pick"></select></label>
       </div>
       <div class="figs" id="figs"></div>
-      <div class="map" id="map">
-        <svg viewBox="__VB__" role="img" aria-label="World map of cities, shaded by how many years your savings would last"><g id="land"><!--LAND--></g><g id="dots"></g></svg>
-        <div class="tip" id="tip"></div>
-      </div>
-      <div class="lg" id="lg"></div>
     </div>
   </div>
 </div>
@@ -251,7 +234,7 @@ const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','
 
 // ---- data model
 const CK = ['cc','name','num','region','hc','hcCost','life','docs','uhc','gas','car','ins','drive','hdi'];
-const VK = ['name','cc','lat','lon','pop','r1','r3','ci','pm','saf','tl','th','rain','x','y'];
+const VK = ['name','cc','lat','lon','pop','r1','r3','ci','pm','saf','tl','th','rain'];
 const C = {}; D.countries.forEach(a => { const o = {}; CK.forEach((k,i) => o[k] = a[i]); o.cities = []; C[o.cc] = o; });
 const cities = D.cities.map(a => { const o = {}; VK.forEach((k,i) => o[k] = a[i]); o.id = slug(o.name); C[o.cc].cities.push(o); return o; });
 const NUMV = ['pop','r1','r3','ci','pm','saf','tl','th','rain','lat'];
@@ -332,8 +315,6 @@ function years(B, M, F){
 const need = (M, F) => Math.abs(F.rr) < 1e-9 ? M * F.N : M * (1 - Math.pow(1 + F.rr, -F.N)) / F.rr;
 const safe = F => Math.abs(F.rr) < 1e-9 ? F.B / F.N : F.B * F.rr / (1 - Math.pow(1 + F.rr, -F.N));
 const yfmt = y => !isFinite(y) ? 'Forever' : y >= 100 ? '100+' : y < 1 ? (y*12).toFixed(0) + ' mo' : y.toFixed(1);
-const bucket = y => !isFinite(y) || y >= 40 ? 4 : y >= 20 ? 3 : y >= 10 ? 2 : y >= 5 ? 1 : 0;
-const LG = ['Under 5 years','5–10','10–20','20–40','40+ or forever'];
 
 // ---- controls setup
 const regions = [...new Set(D.countries.map(c => c[3]))];
@@ -341,7 +322,6 @@ $('#reg').insertAdjacentHTML('beforeend', regions.map(r => `<option>${esc(r)}</o
 const ccSorted = Object.values(C).sort((a,b) => a.name.localeCompare(b.name));
 $('#pick').innerHTML = ccSorted.map(c => `<optgroup label="${esc(c.name)}">${c.cities.length > 1 ? `<option value="country-${c.cc.toLowerCase()}">${esc(c.name)}, average</option>` : ''}${c.cities.map(v => `<option value="${v.id}">${esc(v.name)}</option>`).join('')}</optgroup>`).join('');
 $('#home').innerHTML = ccSorted.map(c => `<optgroup label="${esc(c.name)}">${c.cities.map(v => `<option value="${v.id}">${esc(v.name)}</option>`).join('')}</optgroup>`).join('');
-$('#lg').innerHTML = LG.map((l,i) => `<div><i style="background:var(--s${i})"></i><span>${l}</span></div>`).join('');
 
 const fields = ['sav','age','hh','ret','inf','to','spend'];
 function toForm(){
@@ -360,13 +340,6 @@ function render(){
   const sp = num(S.spend, 0), hp = byId(S.home);
   if (sp > 0 && hp) homeRatio = sp / rawCost(hp).total;
   const yrs = p => years(F.B, cost(p).total, F);
-  // map dots
-  const vy = cities.map(v => [v, yrs(cityPlace(v))]);
-  const selCity = sel.kind === 'city' ? sel.id : null;
-  $('#dots').innerHTML = vy.sort((a,b) => a[0].id === selCity ? 1 : b[0].id === selCity ? -1 : 0)
-    .map(([v,y]) => `<circle cx="${v.x}" cy="${v.y}" r="${v.id === selCity ? 6 : 4}" fill="var(--s${bucket(y)})" data-id="${v.id}" data-y="${y}" class="${v.id === selCity ? 'on' : ''}"/>`).join('');
-  const nums = new Set(sel.ccs.map(cc => C[cc].num));
-  document.querySelectorAll('#land path[data-n]').forEach(p => p.classList.toggle('sel', nums.has(p.dataset.n)));
 
   // headline
   const c = cost(sel), y = yrs(sel), nd = need(c.total, F), rd = F.B / nd, sf = safe(F);
@@ -519,20 +492,6 @@ $('#avggo').addEventListener('click', () => { if (multi.size >= 2) select(multiP
 $('#avgclr').addEventListener('click', () => { multi.clear(); render(); });
 $('#clist').addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if (b) select(byId(b.dataset.id) || null); });
 
-const tip = $('#tip'), mapEl = $('#map');
-$('#dots').addEventListener('pointermove', e => {
-  const t = e.target.closest('circle'); if (!t) { tip.style.display = 'none'; return; }
-  const v = cities.find(o => o.id === t.dataset.id), y = parseFloat(t.dataset.y), r = mapEl.getBoundingClientRect();
-  tip.textContent = `${v.name}, ${C[v.cc].name}: ${yfmt(y)}${isFinite(y) && y < 100 ? ' years' : ''}`;
-  tip.style.display = 'block';
-  tip.style.left = Math.min(r.width - 90, Math.max(90, e.clientX - r.left)) + 'px'; tip.style.top = (e.clientY - r.top) + 'px';
-});
-$('#dots').addEventListener('pointerleave', () => tip.style.display = 'none');
-$('#dots').addEventListener('click', e => { const t = e.target.closest('circle'); if (t) select(byId(t.dataset.id)); });
-$('#land').addEventListener('click', e => {
-  const p = e.target.closest('path[data-n]'); if (!p) return;
-  const c = Object.values(C).find(c => c.num === p.dataset.n); if (c) select(c.cities.length > 1 ? countryPlace(c.cc) : cityPlace(c.cities[0]));
-});
 window.addEventListener('hashchange', () => { const p = byId(location.hash.slice(1)); if (p && p.id !== sel.id) select(p); });
 
 $('#copy').addEventListener('click', async () => {
