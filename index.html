@@ -38,7 +38,13 @@ input,select,button{font:inherit;color:inherit}
 .zones button{all:unset;cursor:pointer;color:var(--link);padding:6px 0}
 .zones button[aria-pressed=true]{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .map{position:relative;touch-action:manipulation}
-.map svg{display:block;width:100%;height:auto;cursor:crosshair}
+.map svg{display:block;width:100%;height:auto;cursor:crosshair;touch-action:none;user-select:none}
+.map svg.drag{cursor:grabbing}
+.zbtn{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:4px;overflow:hidden;background:var(--bg)}
+.zbtn button{width:40px;height:40px;border:0;background:var(--bg);font-size:22px;line-height:1;cursor:pointer;color:var(--ink)}
+.zbtn button+button{border-top:1px solid var(--rule)}
+.zbtn button:hover{background:var(--land)}
+.zbtn button:disabled{color:var(--mute);cursor:default;background:var(--bg)}
 .map path{fill:var(--land);stroke:var(--bg);stroke-width:.6;vector-effect:non-scaling-stroke}
 .map path.on{fill:var(--landon)}
 .map circle{stroke:var(--bg)}
@@ -110,6 +116,7 @@ textarea{width:100%;min-height:110px;font:14px/1.5 inherit;color:var(--ink);back
 <div class="map" id="map">
   <svg id="svg" role="img" aria-label="World map of cities coloured by how long your savings would last"><g id="land"></g><g id="dots"></g><g id="over"></g></svg>
   <div class="tip" id="tip"></div>
+  <div class="zbtn"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button></div>
 </div>
 <div class="key" id="key"></div>
 
@@ -270,18 +277,64 @@ function zoneBox(z){
   if (w / h > ar) { const nh = w / ar; y0 -= (nh - h) / 2; y1 = y0 + nh; } else { const nw = h * ar; x0 -= (nw - w) / 2; x1 = x0 + nw; }
   return [x0, y0, x1 - x0, y1 - y0];
 }
-function setVB(b){ vb = b; svg.setAttribute('viewBox', b.join(' ')); drawDots(); }
-function zoomTo(z){
-  const to = zoneBox(z), from = vb.slice(), t0 = performance.now(), dur = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 450;
+function setVB(b){ vb = b; svg.setAttribute('viewBox', b.join(' ')); drawDots(); zoomButtons(); }
+const MINW = 50;
+function clampVB(b){
+  let [x, y, w] = b; w = Math.min(MAP.w, Math.max(MINW, w)); const h = w * MAP.h / MAP.w;
+  x = Math.min(MAP.w - w * .5, Math.max(-w * .5, x)); y = Math.min(MAP.h - h * .5, Math.max(-h * .5, y));
+  if (w >= MAP.w) { x = 0; y = 0; }
+  return [x, y, w, h];
+}
+function animateTo(to){
+  const from = vb.slice(), t0 = performance.now(), dur = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 400;
   cancelAnimationFrame(anim);
   const step = t => { const e = dur ? Math.min(1, (t - t0) / dur) : 1, k = e < .5 ? 2 * e * e : 1 - Math.pow(-2 * e + 2, 2) / 2;
     setVB(from.map((a,i) => a + (to[i] - a) * k)); if (e < 1) anim = requestAnimationFrame(step); };
   anim = requestAnimationFrame(step);
 }
+const zoomTo = z => animateTo(zoneBox(z));
+function zoomAt(f, cx, cy){
+  const w = Math.min(MAP.w, Math.max(MINW, vb[2] * f)), r = w / vb[2];
+  return clampVB([cx - (cx - vb[0]) * r, cy - (cy - vb[1]) * r, w]);
+}
+function toSvg(x, y){ const pt = svg.createSVGPoint(); pt.x = x; pt.y = y; return pt.matrixTransform(svg.getScreenCTM().inverse()); }
+function zoomButtons(){ $('#zin').disabled = vb[2] <= MINW + .5; $('#zout').disabled = vb[2] >= MAP.w - .5; }
+$('#zin').addEventListener('click', () => animateTo(zoomAt(.5, vb[0] + vb[2] / 2, vb[1] + vb[3] / 2)));
+$('#zout').addEventListener('click', () => animateTo(zoomAt(2, vb[0] + vb[2] / 2, vb[1] + vb[3] / 2)));
+svg.addEventListener('wheel', e => {
+  if (!e.ctrlKey && !e.metaKey) return;
+  e.preventDefault(); cancelAnimationFrame(anim);
+  const q = toSvg(e.clientX, e.clientY); setVB(zoomAt(Math.exp(e.deltaY * .003), q.x, q.y));
+}, {passive: false});
+const ptrs = new Map(); let drag = null, moved = false;
+svg.addEventListener('pointerdown', e => {
+  svg.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, {x: e.clientX, y: e.clientY}); cancelAnimationFrame(anim);
+  moved = false; drag = {vb: vb.slice(), pts: new Map(ptrs)};
+});
+svg.addEventListener('pointerup', e => { ptrs.delete(e.pointerId); svg.classList.remove('drag'); drag = ptrs.size ? {vb: vb.slice(), pts: new Map(ptrs)} : null; });
+svg.addEventListener('pointercancel', e => { ptrs.delete(e.pointerId); drag = null; svg.classList.remove('drag'); });
+function panPinch(e){
+  if (!drag || !ptrs.has(e.pointerId)) return false;
+  ptrs.set(e.pointerId, {x: e.clientX, y: e.clientY});
+  const ids = [...drag.pts.keys()].filter(id => ptrs.has(id)), ppu = svg.clientWidth / drag.vb[2];
+  if (ids.length >= 2) {
+    const [a0, b0] = ids.slice(0,2).map(id => drag.pts.get(id)), [a1, b1] = ids.slice(0,2).map(id => ptrs.get(id));
+    const d0 = Math.hypot(a0.x - b0.x, a0.y - b0.y), d1 = Math.hypot(a1.x - b1.x, a1.y - b1.y);
+    if (!d0 || !d1) return true;
+    const r = svg.getBoundingClientRect(), m0 = {x: (a0.x + b0.x) / 2 - r.left, y: (a0.y + b0.y) / 2 - r.top}, m1 = {x: (a1.x + b1.x) / 2 - r.left, y: (a1.y + b1.y) / 2 - r.top};
+    const w = Math.min(MAP.w, Math.max(MINW, drag.vb[2] * d0 / d1)), ppu1 = svg.clientWidth / w;
+    const ax = drag.vb[0] + m0.x / ppu, ay = drag.vb[1] + m0.y / ppu;
+    moved = true; setVB(clampVB([ax - m1.x / ppu1, ay - m1.y / ppu1, w])); return true;
+  }
+  const p0 = drag.pts.get(e.pointerId), dx = e.clientX - p0.x, dy = e.clientY - p0.y;
+  if (!moved && Math.hypot(dx, dy) < 5) return false;
+  moved = true; svg.classList.add('drag');
+  setVB(clampVB([drag.vb[0] - dx / ppu, drag.vb[1] - dy / ppu, drag.vb[2]])); return true;
+}
 let yrsById = {}, hover = null;
 function drawDots(){
   const s = 1 / pxPerUnit(), F = fin(), selId = sel && sel.kind === 'city' ? sel.id : null;
-  $('#dots').innerHTML = cities.map(v => `<circle cx="${v.x}" cy="${v.y}" r="${(v.id === selId ? 7 : 4.5) * s}" stroke-width="${1.2 * s}" fill="var(--c${band(yrsById[v.id], F)})"/>`).join('');
+  $('#dots').innerHTML = cities.map(v => `<circle cx="${v.x}" cy="${v.y}" r="${(v.id === selId ? 7 : svg.clientWidth < 600 ? 3 : 4.5) * s}" stroke-width="${1.2 * s}" fill="var(--c${band(yrsById[v.id], F)})"/>`).join('');
   let over = '';
   const label = (v, bold) => {
     const fs = 14 * s, right = v.x < vb[0] + vb[2] * .82;
@@ -302,6 +355,7 @@ function nearest(e){
 }
 const tip = $('#tip');
 svg.addEventListener('pointermove', e => {
+  if (panPinch(e)) { tip.style.display = 'none'; if (hover) { hover = null; drawDots(); } return; }
   const v = nearest(e);
   if (v !== hover) { hover = v; drawDots(); }
   if (!v) { tip.style.display = 'none'; svg.style.cursor = 'crosshair'; return; }
@@ -311,7 +365,7 @@ svg.addEventListener('pointermove', e => {
   tip.style.display = 'block'; tip.style.left = Math.min(r.width - 100, Math.max(100, sx)) + 'px'; tip.style.top = sy + 'px';
 });
 svg.addEventListener('pointerleave', () => { hover = null; tip.style.display = 'none'; drawDots(); });
-svg.addEventListener('click', e => { const v = nearest(e); if (v) select(cityPlace(v)); });
+svg.addEventListener('click', e => { if (moved) { moved = false; return; } const v = nearest(e); if (v) select(cityPlace(v)); });
 const mapObs = new ResizeObserver(() => drawDots()); mapObs.observe(svg);
 
 // writing
@@ -423,7 +477,7 @@ window.addEventListener('hashchange', () => { const p = byId(location.hash.slice
 
 toForm();
 sel = byId(location.hash.slice(1)) || byId(S.sel) || byId('lisbon');
-vb = zoneBox(S.zone); svg.setAttribute('viewBox', vb.join(' '));
+vb = zoneBox(S.zone); svg.setAttribute('viewBox', vb.join(' ')); zoomButtons();
 render();
 }
 </script>
