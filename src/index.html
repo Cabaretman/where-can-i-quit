@@ -53,7 +53,6 @@ input,select,button{font:inherit;color:inherit}
 @media(min-width:1000px){.below{grid-template-columns:minmax(0,1fr) 340px}}
 article{max-width:680px}
 .crumb{font-size:15px;color:var(--mute);margin-bottom:4px}
-.lead{font-size:21px;line-height:1.5}
 .split{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:22px 0 8px;gap:2px}
 .split i{display:block;height:100%}
 .legend{font-size:14px;color:var(--mute);margin-bottom:28px}
@@ -67,13 +66,19 @@ article{max-width:680px}
 .acts{margin-top:28px;font-size:15px}
 .acts button{all:unset;cursor:pointer;color:var(--link)}
 
-aside h3{font-size:18px;margin:0 0 6px}
-.how-sort{font-size:15px;color:var(--mute);margin:0 0 10px}
-.how-sort select{border:0;border-bottom:1px solid currentColor;background:transparent;color:var(--ink);font-size:15px;padding:0;cursor:pointer}
 .ctl{display:flex;gap:16px;align-items:center;font-size:15px;margin-bottom:8px}
 .ctl button{all:unset;cursor:pointer;color:var(--link)}
 .ctl button[aria-pressed=true]{color:var(--ink);font-weight:600}
-.ctl input{flex:1;border:0;border-bottom:1px solid var(--rule);background:transparent;padding:6px 0;font-size:16px}
+.ctl select{margin-left:auto;border:0;background:transparent;color:var(--ink);font-size:15px;cursor:pointer}
+aside>input{width:100%;border:0;border-bottom:1px solid var(--rule);background:transparent;padding:6px 0;font-size:16px;margin-bottom:8px}
+.avgh{font-size:12px;color:var(--mute);display:none;margin:0 0 2px}
+.avgh.show{display:block}
+.notes{list-style:none;padding:0;margin:0 0 20px}
+.notes li{margin-bottom:8px}
+.notes b{font-weight:600;margin-right:6px}
+.big{font-size:clamp(26px,3.4vw,34px);line-height:1.2;margin:0 0 6px;font-weight:700;letter-spacing:-.01em}
+.big span{font-weight:400;color:var(--mute);font-size:.6em;letter-spacing:0}
+.rain{font-size:14px;color:var(--mute);margin:-14px 0 22px}
 ol{list-style:none;margin:0;padding:0;max-height:min(70vh,760px);overflow-y:auto}
 ol li{display:flex;align-items:center;gap:8px}
 ol li input{width:17px;height:17px;margin:0;flex:none}
@@ -84,10 +89,11 @@ ol li button:focus-visible{outline:2px solid var(--link)}
 ol li small{color:var(--mute);font-size:14px;margin-left:6px}
 ol li b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 ol li.avg button{font-weight:600}
-.cnote{font-size:14px;color:var(--mute);margin:8px 0 0}
 
-footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--rule);font-size:15px;color:var(--mute);columns:2 320px;column-gap:40px}
-footer p{break-inside:avoid}
+footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--rule);font-size:15px;color:var(--mute);max-width:760px}
+footer h4{margin:0 0 6px;color:var(--ink);font-size:15px}
+footer ul{margin:0 0 12px;padding-left:18px}
+footer li{margin-bottom:4px}
 textarea{width:100%;min-height:110px;font:14px/1.5 inherit;color:var(--ink);background:var(--land);border:0;margin-top:8px;display:none}
 </style>
 </head>
@@ -97,7 +103,7 @@ textarea{width:100%;min-height:110px;font:14px/1.5 inherit;color:var(--ink);back
 
 <form id="f" autocomplete="off">
   <p class="say">I have $<input id="sav" type="text" inputmode="numeric" aria-label="Savings in US dollars"> saved. I'm <input id="age" type="number" min="16" max="100" aria-label="Age">, in a household of <input id="hh" type="number" min="1" max="8" aria-label="People in household">, and I'd live <select id="ls" aria-label="Lifestyle"><option value="frugal">frugally</option><option value="comfortable">comfortably</option><option value="luxury">in some luxury</option></select> <select id="car" aria-label="Car"><option value="0">without a car</option><option value="1">with a car</option></select>.</p>
-  <p class="say small">That's at <input id="ret" type="number" step="0.5" aria-label="Annual return">% returns and <input id="inf" type="number" step="0.5" aria-label="Inflation">% inflation, and it needs to last until I'm <input id="to" type="number" min="17" max="110" aria-label="Plan until age">. Right now I spend $<input id="spend" type="text" inputmode="numeric" placeholder="…" aria-label="Current monthly spending"> a month in <select id="home" aria-label="Current city"></select>.</p>
+  <p class="say small">Returns <input id="ret" type="number" step="0.5" aria-label="Annual return">%, inflation <input id="inf" type="number" step="0.5" aria-label="Inflation">%, has to last until <input id="to" type="number" min="17" max="110" aria-label="Plan until age">. I spend $<input id="spend" type="text" inputmode="numeric" placeholder="…" aria-label="Current monthly spending"> a month in <select id="home" aria-label="Current city"></select> now.</p>
 </form>
 
 <div class="zones" id="zones"></div>
@@ -110,21 +116,27 @@ textarea{width:100%;min-height:110px;font:14px/1.5 inherit;color:var(--ink);back
 <div class="below">
   <article id="art"></article>
   <aside>
-    <h3 id="lh"></h3>
-    <p class="how-sort">Sorted by <select id="sort" aria-label="Sort by"><option value="y">how long it lasts</option><option value="cost">lowest cost</option><option value="pm">cleanest air</option><option value="saf">safety</option><option value="tl">warmest winter</option><option value="life">life expectancy</option></select></p>
-    <div class="ctl"><span role="group" aria-label="Show" id="mode" style="display:flex;gap:14px"><button type="button" data-v="city">Cities</button><button type="button" data-v="country">Countries</button></span><input id="q" type="search" placeholder="Find" aria-label="Find a city or country"></div>
+    <div class="ctl"><span role="group" aria-label="Show" id="mode" style="display:flex;gap:14px"><button type="button" data-v="city">Cities</button><button type="button" data-v="country">Countries</button></span><select id="sort" aria-label="Sort by"><option value="y">longest first</option><option value="cost">cheapest</option><option value="pm">cleanest air</option><option value="saf">safest</option><option value="tl">warmest winter</option><option value="life">longest lives</option></select></div>
+    <input id="q" type="search" placeholder="Find" aria-label="Find a city or country">
+    <div class="avgh" id="avgh">avg</div>
     <ol id="list"></ol>
-    <p class="cnote" id="cnote"></p>
   </aside>
 </div>
 
 <footer>
-  <p>Costs start from a typical month for one person in New York: $650 on food, $300 on going out, $300 on everything else, $230 on bills and $130 on transit. Each city scales those by how expensive it is outside rent. Frugal is 60% of that, luxury 220%. Each extra person adds three quarters again.</p>
-  <p>Rent is a one-bedroom for one person, two bedrooms for two, three for three or four, and four for five or more, in the centre. Frugal means a bedroom fewer, outside the centre. Luxury means a bedroom more.</p>
-  <p>Health cover is what an adult under 40 typically pays for a public scheme or private insurance there. It goes up with age, and nearly doubles in your 50s. Whether you can join a public system depends on residency.</p>
-  <p>A car costs 12% of a new compact car's price a year in depreciation, plus insurance, about 1,000 km of petrol a month, and parking and upkeep.</p>
-  <p>Your savings earn the return you set while prices rise with inflation, and you draw the money monthly. There's no pension, no tax and no surprises. A country is the plain average of its cities listed here.</p>
-  <p>Monthly temperatures are filled in from each city's coldest and warmest month. All figures are rounded estimates for 2024–25 from cost-of-living surveys, WHO, World Bank and UNDP data. They aren't live, so check prices before you move. <a href="https://github.com/Cabaretman/where-can-i-quit">Source on GitHub</a>.</p>
+  <h4>Assumptions</h4>
+  <ul>
+    <li>Baseline is one person living comfortably in New York: food $650, going out $300, other $300, bills $230, transit $130 a month. Other cities are scaled by their prices excluding rent.</li>
+    <li>Frugal ×0.6, luxury ×2.2. Each extra person +75%.</li>
+    <li>Rent in the centre: 1 bedroom for 1 person, 2 for 2, 3 for 3–4, 4 for 5+. Frugal is a bedroom fewer outside the centre, luxury a bedroom more.</li>
+    <li>Health cover is a typical adult premium. ×1.3 in your 40s, ×1.8 in your 50s, ×2.4 from 60. Public systems often need residency.</li>
+    <li>Car: 12% of a new compact's price a year, insurance, 80 L of petrol a month, parking and upkeep.</li>
+    <li>Monthly withdrawals at the return and inflation you enter. No tax, pension or other income.</li>
+    <li>A country is the plain average of its cities here.</li>
+    <li>Monthly temperatures are interpolated from the coldest and warmest months.</li>
+    <li>Rounded 2024–25 estimates, not live prices.</li>
+  </ul>
+  <p><a href="https://github.com/Cabaretman/where-can-i-quit">Source</a></p>
 </footer>
 </main>
 
@@ -295,7 +307,7 @@ svg.addEventListener('pointermove', e => {
   if (!v) { tip.style.display = 'none'; svg.style.cursor = 'crosshair'; return; }
   svg.style.cursor = 'pointer';
   const r = $('#map').getBoundingClientRect(), sx = (v.x - vb[0]) * pxPerUnit(), sy = (v.y - vb[1]) * pxPerUnit(), y = yrsById[v.id];
-  tip.innerHTML = `<b>${esc(v.name)}</b>, ${esc(C[v.cc].name)}<br>${isFinite(y) ? 'Lasts ' + yShort(y).replace('yrs','years') : 'Never runs out'}`;
+  tip.innerHTML = `<b>${esc(v.name)}</b>, ${esc(C[v.cc].name)}<br>${isFinite(y) ? yShort(y).replace('yrs','years') : 'never runs out'}`;
   tip.style.display = 'block'; tip.style.left = Math.min(r.width - 100, Math.max(100, sx)) + 'px'; tip.style.top = sy + 'px';
 });
 svg.addEventListener('pointerleave', () => { hover = null; tip.style.display = 'none'; drawDots(); });
@@ -318,61 +330,37 @@ const lc = s => s.replace(/^[A-Z](?=[a-z])/, ch => ch.toLowerCase());
 
 function write(F){
   const p = sel, v = p.v, k = p.c, c = cost(p), y = years(c.total, F), o = c.o, n = c.n;
-  const who = n === 1 ? 'one person' : WORD[n] + ' people';
-  const how = {frugal:'frugally', comfortable:'comfortably', luxury:'in some luxury'}[S.ls];
-  const where = p.kind === 'city' ? p.name : p.kind === 'country' ? (p.list.length > 1 ? `${p.name}, on average across ${WORD[p.list.length] || p.list.length} cities,` : p.name) : `The average of ${p.name}`;
-  let lead = `${where} costs about ${usd(c.total)} a month for ${who} living ${how}. `;
-  if (!isFinite(y)) lead += `Your returns on ${usd(F.B)} cover that, so the money never runs out, and you could spend up to ${usd(safe(F))} a month and still have it last until you're ${F.to}.`;
-  else {
-    const end = F.age + y;
-    lead += `At that rate ${usd(F.B)} lasts ${y < 1 ? 'less than a year' : y < 10 ? y.toFixed(1) + ' years' : Math.round(y) + ' years'}, ${end >= 100 ? 'past your hundredth birthday' : `until you're ${Math.floor(end)}`}. `;
-    lead += end >= F.to ? `That gets you past ${F.to}. You could spend up to ${usd(safe(F))} a month and still make it.` : `To make it to ${F.to} you'd need ${usdK(need(c.total, F))}, or you'd have to get by on ${usd(safe(F))} a month.`;
-  }
-
-  const parts = [['Rent',o.rent],['Food',o.food],[S.car === '1' ? 'Car and transit' : 'Transport',o.move],['Bills',o.bills],['Health cover',o.health],['Going out',o.fun],['Other',o.other]];
-  const bedTxt = c.beds === 1 ? 'a one-bedroom flat' : `a ${WORD[c.beds]}-bedroom flat`;
-  const rentShare = o.rent / c.total;
-  const loc = S.ls === 'frugal' ? 'outside the centre' : 'in the centre', rest = o.move + o.bills + o.health + o.fun + o.other;
-  let money = o.rent >= o.food
-    ? `${rentShare >= .45 ? 'Rent is most of it' : 'Rent is the biggest single cost'}: ${usd(o.rent)} for ${bedTxt} ${loc}. Food comes to about ${usd(o.food)}, and transport, bills, health cover and the rest add ${usd(rest)}.`
-    : `Rent is only ${usd(o.rent)} for ${bedTxt} ${loc}, and food, at ${usd(o.food)}, costs more. Transport, bills, health cover and the rest add ${usd(rest)}.`;
-  if (ratio !== 1) { const hp = byId(S.home); money += ` These are scaled to what you spend now, which is ${Math.round(ratio * 100)}% of the typical cost in ${esc(hp.name)}.`; }
-
-  const T = temps(v), mask = T.map(t => t >= 15 && t <= 26), ci = T.indexOf(Math.min(...T)), wi = T.indexOf(Math.max(...T));
-  const mild = mask.filter(Boolean).length;
-  let wx = `${MONTHS[ci]} averages ${Math.round(T[ci])}°C and ${MONTHS[wi]} ${Math.round(T[wi])}°C. `;
-  wx += mild === 12 ? 'It stays mild all year. ' : mild === 0 ? (T[wi] < 15 ? 'It never really warms up. ' : T[ci] > 26 ? "It's hot all year. " : "No month sits in the mild 15–26°C range; it swings from cold to hot. ") : `The mild months are ${monthRanges(mask)}. `;
-  const r = Math.round(v.rain / 10) * 10;
-  wx += r < 300 ? `It's very dry, with ${r} mm of rain a year.` : r < 700 ? `It's fairly dry, at ${r} mm of rain a year.` : r < 1400 ? `It gets ${r.toLocaleString('en-US')} mm of rain a year.` : r < 2000 ? `It's wet, with ${r.toLocaleString('en-US')} mm of rain a year.` : `It's very wet, with ${r.toLocaleString('en-US')} mm of rain a year.`;
-
-  const pm = Math.round(v.pm), x = v.pm / 5;
-  let air = `The air is ${pm <= 7 ? 'clean' : pm <= 15 ? 'fairly clean' : pm <= 35 ? 'polluted' : 'heavily polluted'}: fine particles (PM2.5) average ${pm} µg/m³, ${x < 1.5 ? 'close to' : Math.round(x) + ' times'} the WHO guideline. `;
-  const sf = Math.round(v.saf), sd = v.saf - AVG.saf;
-  air += `On a 0–100 safety index it scores ${sf}, ${Math.abs(sd) < 5 ? 'about average for the cities here' : sd > 15 ? 'one of the safer places here' : sd > 0 ? 'better than most of the cities here' : sd < -15 ? 'among the least safe places here' : 'below average for the cities here'}.`;
-
-  let health = (k.hc ? `In ${esc(k.name)} the health system is ${esc(lc(k.hc))}. ` : '') + `Cover for ${n === 1 ? 'you' : `your household of ${WORD[n]}`} at ${F.age} would cost about ${usd(o.health)} a month. `;
-  health += `People live to ${k.life.toFixed(0)} on average, and there ${k.docs < 1.5 ? 'are only' : 'are'} ${k.docs.toFixed(1)} doctors for every 1,000 people.`;
-
-  const cc = carCost(p);
-  let car = (k.drive ? `Traffic drives on the ${k.drive}. ` : '') + `Petrol costs $${k.gas.toFixed(2)} a litre and a new compact car about ${usdK(k.car)}. A car would cost around ${usd(cc)} a month to run, ${S.car === '1' ? 'which is in the budget above' : "which isn't in the budget above"}.`;
-
+  const end = F.age + y;
+  const head = !isFinite(y) ? 'Never runs out'
+    : `${y < 1 ? 'Under a year' : y < 10 ? y.toFixed(1) + ' years' : Math.round(y) + ' years'}<span>${end >= 100 ? ' · past 100' : ` · runs out at ${Math.floor(end)}`}</span>`;
+  const bed = c.beds + '-bed';
+  const parts = [[`Rent, ${bed}${S.ls === 'frugal' ? ' outside centre' : ''}`,o.rent],['Food',o.food],[S.car === '1' ? 'Car + transit' : 'Transport',o.move],['Bills',o.bills],['Health',o.health],['Going out',o.fun],['Other',o.other]];
+  const T = temps(v), mask = T.map(t => t >= 15 && t <= 26);
+  const notes = [];
+  if (!isFinite(y) || end >= F.to) notes.push(['Spare room', `you could spend ${usd(safe(F))} a month and still last to ${F.to}`]);
+  else notes.push([`To last to ${F.to}`, `${usdK(need(c.total, F))} saved, or ${usd(safe(F))} a month`]);
+  notes.push(['Air', `PM2.5 ${Math.round(v.pm)} µg/m³. WHO says 5.`]);
+  notes.push(['Safety', `${Math.round(v.saf)} out of 100`]);
+  notes.push(['Health', `${k.hc ? esc(k.hc) + '. ' : ''}About ${usd(o.health)} a month for ${n === 1 ? 'you' : 'the household'}. Life expectancy ${k.life.toFixed(0)}, ${k.docs.toFixed(1)} doctors per 1,000.`]);
+  notes.push(['Car', `About ${usd(carCost(p))} a month to run. Petrol $${k.gas.toFixed(2)}/L, new compact ${usd(k.car)}.${k.drive ? ' Drives on the ' + k.drive + '.' : ''}`]);
+  const yl = q => ` <span class="mute">${yShort(yrsById[q.id])}</span>`;
   let more = '';
-  if (p.kind === 'city') { const others = k.cities.filter(q => q.id !== p.id); if (others.length) more = `Elsewhere in ${esc(k.name)}: ${list(others.map(q => link(q.id, q.name) + ` (${yShort(yrsById[q.id])})`))}. Or see ${link(countryPlace(k.cc).id, k.name + ' as a whole')}.`; }
-  else if (p.kind === 'country' && p.list.length > 1) more = `This averages ${list(p.list.map(q => link(q.id, q.name) + ` (${yShort(yrsById[q.id])})`))}.`;
-  else if (p.kind === 'multi') more = `This averages ${list(p.list.map(q => link(q.id, q.name)))}, each counted equally.`;
+  if (p.kind === 'city') { const others = k.cities.filter(q => q.id !== p.id); if (others.length) more = [...others.map(q => link(q.id, q.name) + yl(q)), link(countryPlace(k.cc).id, 'country average')].join(', '); }
+  else if (p.kind === 'country' && p.list.length > 1) more = p.list.map(q => link(q.id, q.name) + yl(q)).join(', ');
+  else if (p.kind === 'multi') more = p.list.map(q => link(q.id, q.name)).join(', ');
+  if (more) notes.push([p.kind === 'city' ? 'Also in ' + esc(k.name) : 'Made up of', more]);
 
   $('#art').innerHTML =
-    `<div class="crumb">${p.kind === 'city' ? esc(k.name) : p.kind === 'country' ? esc(k.region) : 'Several countries'}</div>` +
-    `<h2>${esc(p.kind === 'multi' ? 'Average of ' + p.list.length + ' countries' : p.name)}</h2>` +
-    `<p class="lead">${lead}</p>` +
+    `<div class="crumb">${p.kind === 'city' ? esc(k.name) : p.kind === 'country' ? esc(k.region) + (p.list.length > 1 ? ' · average of ' + p.list.length + ' cities' : '') : 'Average'}</div>` +
+    `<h2>${esc(p.kind === 'multi' ? p.list.map(q => q.name).join(' + ') : p.name)}</h2>` +
+    `<p class="big">${head}</p>` +
+    `<p>${usd(c.total)} a month${ratio !== 1 ? ', scaled to your spending' : ''}</p>` +
     `<div class="split" aria-hidden="true">${parts.map(([l,val],i) => `<i style="flex:${val};background:var(--ink);opacity:${[.9,.6,.45,.35,.27,.2,.14][i]}" title="${l}: ${usd(val)}"></i>`).join('')}</div>` +
     `<div class="legend">${parts.map(([l,val]) => `${l} <b>${usd(val)}</b>`).join(' · ')}</div>` +
-    `<p>${money}</p>` +
-    `<p>${wx}</p>` +
-    `<div class="months" aria-hidden="true">${T.map((t,i) => `<div class="${mask[i] ? 'ok' : ''}"><span>${MONTHS[i][0]}</span>${Math.round(t)}°</div>`).join('')}</div>` +
-    `<p>${air}</p><p>${health}</p><p>${car}</p>` +
-    (more ? `<p>${more}</p>` : '') +
-    `<div class="acts"><button type="button" id="copy">Copy this summary</button></div><textarea id="copyout" readonly aria-label="Summary"></textarea>`;
+    `<div class="months" aria-label="Average temperature by month">${T.map((t,i) => `<div class="${mask[i] ? 'ok' : ''}"><span>${MONTHS[i][0]}</span>${Math.round(t)}°</div>`).join('')}</div>` +
+    `<p class="rain">${(Math.round(v.rain / 10) * 10).toLocaleString('en-US')} mm of rain a year</p>` +
+    `<ul class="notes">${notes.map(([a,b]) => `<li><b>${a}</b>${b}</li>`).join('')}</ul>` +
+    `<div class="acts"><button type="button" id="copy">Copy</button></div><textarea id="copyout" readonly aria-label="Summary"></textarea>`;
 }
 
 // list
@@ -384,13 +372,11 @@ function renderList(F){
   rows = rows.filter(p => (!zz[2] || zz[2].includes(p.c.region)) && (!q || slug(p.name + ' ' + p.c.name).includes(q)));
   rows.forEach(p => { p.cost = cost(p).total; p.y = years(p.cost, F); });
   const f = SORTF[S.sort]; rows.sort((a,b) => f(b) - f(a) || a.cost - b.cost);
-  const area = zz[2] ? ' in ' + (S.zone === 'mea' ? 'the Middle East and Africa' : zz[1]) : '';
-  $('#lh').textContent = S.sort === 'y' ? `Where ${usd(F.B)} lasts longest${area}` : `${isC ? 'Countries' : 'Cities'}${area}`;
+  $('#avgh').classList.toggle('show', isC);
   let html = '';
-  if (isC && multi.size > 1) { const m = multiPlace([...multi]); m.y = years(cost(m).total, F); html += `<li class="avg"><span style="width:17px"></span><button type="button" data-id="multi" class="${sel.kind === 'multi' ? 'on' : ''}"><span>Average of ${multi.size}</span><b>${yShort(m.y)}</b></button></li>`; }
+  if (isC && multi.size > 1) { const m = multiPlace([...multi]); m.y = years(cost(m).total, F); html += `<li class="avg"><span style="width:17px"></span><button type="button" data-id="multi" class="${sel.kind === 'multi' ? 'on' : ''}"><span>${esc(m.list.map(q => q.name).join(' + '))}</span><b>${yShort(m.y)}</b></button></li>`; }
   html += rows.map(p => `<li>${isC ? `<input type="checkbox" data-cc="${p.c.cc}" aria-label="Include ${esc(p.name)} in an average" ${multi.has(p.c.cc) ? 'checked' : ''}>` : ''}<button type="button" data-id="${p.id}" class="${sel.id === p.id ? 'on' : ''}"><span>${esc(p.name)}<small>${esc(p.sub)}</small></span><b>${SORTV[S.sort](p)}</b></button></li>`).join('');
   $('#list').innerHTML = html || '<li class="mute">Nothing matches.</li>';
-  $('#cnote').textContent = isC ? (multi.size > 1 ? 'Untick a country to drop it from the average.' : 'Tick two or more countries to average them.') : '';
 }
 function renderKey(F){
   $('#key').innerHTML = [`Runs out before ${F.to - 15}`, `Runs out before ${F.to}`, `Lasts until ${F.to}`, 'Never runs out'].map((l,i) => `<span><i style="background:var(--c${i})"></i>${l}</span>`).join('');
@@ -428,8 +414,8 @@ $('#list').addEventListener('click', e => {
 $('#art').addEventListener('click', async e => {
   const b = e.target.closest('button[data-id]'); if (b) { select(byId(b.dataset.id), true); return; }
   if (e.target.id === 'copy') {
-    const txt = [...$('#art').querySelectorAll('h2,.lead,p')].map(n => n.textContent.trim()).join('\n\n');
-    try { await navigator.clipboard.writeText(txt); e.target.textContent = 'Copied'; setTimeout(() => e.target.textContent = 'Copy this summary', 1500); }
+    const txt = [...$('#art').querySelectorAll('h2,.big,p,.legend,li')].map(n => n.textContent.trim()).join('\n');
+    try { await navigator.clipboard.writeText(txt); e.target.textContent = 'Copied'; setTimeout(() => e.target.textContent = 'Copy', 1500); }
     catch(err) { const o = $('#copyout'); o.value = txt; o.style.display = 'block'; o.select(); }
   }
 });
