@@ -4,150 +4,165 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Where can I quit</title>
-<meta name="claude:search" content="A full-screen world map showing how many years your savings would last in 236 cities across 91 countries, at local prices in US dollars. Enter savings, age, household and lifestyle in a top bar, then pick a city on the map or from a ranked list to see its monthly budget, temperatures, air quality, safety, healthcare and car costs in a floating card. A retirement runway or FIRE planner.">
+<meta name="description" content="How long your savings would last in 236 cities, at local prices in US dollars.">
+<meta property="og:title" content="Where can I quit">
+<meta property="og:description" content="How long your savings would last in 236 cities, at local prices in US dollars.">
+<meta name="claude:search" content="A map of how many years your savings would last in 236 cities across 91 countries, at local prices in US dollars. Enter savings, age, household and lifestyle, pick a city on the map or from a ranked list, and see its monthly budget, temperatures, air quality, safety, healthcare and car costs compared with every other city. A retirement runway or FIRE planner.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%231a1a1a'/%3E%3Ccircle cx='8' cy='8' r='3.5' fill='%23f4a582'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#fff,#16181b);--ink:light-dark(#18181a,#eceae6);--mute:light-dark(#77756f,#8f9296);--faint:light-dark(#a8a6a0,#5f6368);
---rule:light-dark(#e7e5e0,#2a2d31);--sea:light-dark(#efeeea,#0f1012);--land:light-dark(#fff,#1d2024);--border:light-dark(#d6d4ce,#30343a);
---landon:light-dark(#f3ead9,#2d2a22);--track:light-dark(#eeece7,#26292d);--hover:light-dark(#f5f4f0,#202326);
---c0:light-dark(#b8483e,#e0675b);--c1:light-dark(#e0a08c,#d9a08f);--c2:light-dark(#8fb0cf,#7fa6cf);--c3:light-dark(#2e5f8f,#5b97d6);
---shadow:0 1px 2px rgb(0 0 0/.05),0 10px 30px rgb(0 0 0/.08)}
+--bg:light-dark(#fff,#141517);--ink:light-dark(#1a1a1a,#e8e8e6);--mute:light-dark(#666,#9a9a98);--faint:light-dark(#b4b4b0,#55575b);
+--rule:light-dark(#e3e3df,#2a2c30);--field:light-dark(#bdbdb8,#45474c);--tint:light-dark(#f4f4f1,#1d1f22);
+--sea:light-dark(#fff,#141517);--land:light-dark(#e4e4e0,#2a2c30);--landon:light-dark(#c9c9c3,#45484e);--coast:light-dark(#fff,#141517);
+--c0:light-dark(#b2182b,#e8606a);--c1:light-dark(#ef8a62,#f0a07c);--c2:light-dark(#67a9cf,#7fb7dc);--c3:light-dark(#2166ac,#4b90d6)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Hanken Grotesk",system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Libre Franklin",Arial,sans-serif;font-variant-numeric:tabular-nums lining-nums;-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.page{display:flex;flex-direction:column;min-height:100dvh}
+:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+a{color:inherit}
+.app{display:grid;grid-template-rows:auto 1fr;height:100dvh;min-height:640px}
 
-/* top bar */
-.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;padding:12px max(16px,2vw);border-bottom:1px solid var(--rule);position:relative;z-index:3;background:var(--bg)}
-.logo{font-weight:700;font-size:17px;letter-spacing:-.01em;white-space:nowrap}
-.fields{display:flex;flex-wrap:wrap;border:1px solid var(--rule);border-radius:12px;overflow:hidden}
-.fd{display:flex;flex-direction:column;padding:6px 14px 7px;border-left:1px solid var(--rule);justify-content:center}
-.fd:first-child{border-left:0}
-.fd:focus-within{background:var(--hover)}
-.fd span{font-size:11.5px;color:var(--mute);letter-spacing:.01em}
-.fd input,.fd select{border:0;background:transparent;padding:0;font-size:15px;font-weight:600;min-height:24px;outline:0}
-.fd select{-webkit-appearance:none;appearance:none;padding-right:14px;cursor:pointer;background:no-repeat right 0 center/8px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23999' stroke-width='1.6'/%3E%3C/svg%3E")}
+/* header */
+header{display:flex;align-items:flex-end;gap:12px 28px;padding:12px 20px 14px;border-bottom:1px solid var(--ink);flex-wrap:wrap}
+h1{font-size:21px;font-weight:800;letter-spacing:-.02em;margin:0 0 5px;white-space:nowrap}
+form{display:flex;flex-wrap:wrap;gap:10px;flex:1}
+.fd{display:flex;flex-direction:column;gap:3px}
+.fd span{font-size:12px;color:var(--mute)}
+.fd input,.fd select{height:34px;border:1px solid var(--field);border-radius:2px;background:var(--bg);padding:0 8px;font-size:14px;font-weight:500}
+.fd input:hover,.fd select:hover{border-color:var(--ink)}
+.fd input:focus,.fd select:focus{outline:0;border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.fd select{-webkit-appearance:none;appearance:none;padding-right:24px;cursor:pointer;background:var(--bg) no-repeat right 8px center/9px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23888' stroke-width='1.5'/%3E%3C/svg%3E")}
 .fd option{color:initial}
 .fd input::-webkit-outer-spin-button,.fd input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .fd input[type=number]{-moz-appearance:textfield}
-.fd input::placeholder{color:var(--faint);font-weight:500}
+.fd input::placeholder{color:var(--faint);font-weight:400}
+#sav{width:110px}#age,#hh{width:54px}#ls{width:132px}#car{width:68px}#ret,#inf{width:70px}#to{width:72px}#spend{width:104px}#home{width:160px}
+.hbtn{margin:0 0 7px auto;border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--mute)}
+.hbtn:hover{color:var(--ink)}
 
-/* stage */
-.stage{position:relative;flex:1;min-height:620px}
-.map{position:absolute;inset:0;background:var(--sea);overflow:hidden}
-.map svg{display:block;width:100%;height:100%;cursor:grab;touch-action:none;user-select:none}
+/* columns */
+main{display:grid;grid-template-columns:300px minmax(0,1fr) 400px;min-height:0}
+.col{min-height:0;overflow:auto}
+.res{border-right:1px solid var(--rule);display:flex;flex-direction:column;overflow:hidden}
+.det{border-left:1px solid var(--rule);padding:20px 24px 32px}
+.mapcol{display:flex;flex-direction:column;min-height:0}
+
+/* tabs */
+.tabs{display:flex;gap:18px;border-bottom:1px solid var(--rule);padding:0 16px;flex:none;overflow-x:auto}
+.tabs button{flex:none;border:0;background:none;padding:10px 0 8px;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--mute);cursor:pointer;white-space:nowrap}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-pressed=true]{color:var(--ink);font-weight:600;border-color:var(--ink)}
+
+/* results */
+.rtools{display:flex;gap:8px;padding:10px 16px;border-bottom:1px solid var(--rule);flex:none}
+.rtools input,.rtools select{height:30px;border:1px solid var(--field);border-radius:2px;background:var(--bg);padding:0 8px;font-size:13px}
+.rtools input{flex:1}
+.rtools select{width:136px;-webkit-appearance:none;appearance:none;padding-right:22px;cursor:pointer;background:var(--bg) no-repeat right 8px center/9px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23888' stroke-width='1.5'/%3E%3C/svg%3E")}
+.rhead{display:flex;justify-content:space-between;padding:6px 16px 4px;font-size:12px;color:var(--mute);flex:none}
+.res ol{list-style:none;margin:0;padding:0;overflow-y:auto;flex:1}
+.res li{display:flex;align-items:center;border-bottom:1px solid var(--rule)}
+.res li input{width:14px;height:14px;margin:0 0 0 16px;flex:none;accent-color:var(--ink)}
+.res li button{flex:1;display:flex;justify-content:space-between;align-items:baseline;gap:10px;border:0;background:none;padding:8px 16px 8px 10px;text-align:left;cursor:pointer}
+.res li:not(:has(input)) button{padding-left:16px}
+.res li button:hover{background:var(--tint)}
+.res li button.on{background:var(--ink);color:var(--bg)}
+.res li button.on small{color:inherit;opacity:.65}
+.res li small{color:var(--mute);font-size:12px;margin-left:5px}
+.res li b{font-weight:600;white-space:nowrap}
+.res li i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:0}
+.res li.avg button{font-weight:600}
+
+/* map */
+.map{position:relative;flex:1;min-height:0;background:var(--sea);overflow:hidden}
+.map svg{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;user-select:none}
 .map svg.drag{cursor:grabbing}
-.map path{fill:var(--land);stroke:var(--border);stroke-width:.6;vector-effect:non-scaling-stroke}
+.map path{fill:var(--land);stroke:var(--coast);stroke-width:.7;vector-effect:non-scaling-stroke}
 .map path.on{fill:var(--landon)}
-.map circle{stroke:var(--land)}
+.map circle{stroke:var(--sea)}
 .map circle.ring{fill:none;stroke:var(--ink);pointer-events:none}
-.map text{fill:var(--ink);font-weight:600;paint-order:stroke;stroke:var(--land);stroke-linejoin:round;pointer-events:none}
-.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.35;padding:6px 10px;border-radius:8px;white-space:nowrap;transform:translate(-50%,calc(-100% - 14px));display:none;z-index:2}
-.tip small{opacity:.7}
-
-.zones{position:absolute;top:16px;left:var(--il);right:var(--ir);display:flex;justify-content:center;pointer-events:none}
-.zones div{display:flex;background:var(--bg);border-radius:999px;box-shadow:var(--shadow);padding:3px;pointer-events:auto;overflow-x:auto;max-width:100%}
-.zones button{flex:none;border:0;background:none;border-radius:999px;padding:6px 12px;font-size:13px;color:var(--mute);cursor:pointer;white-space:nowrap}
-.zones button:hover{color:var(--ink)}
-.zones button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.zbtn{position:absolute;right:calc(var(--ir) + 0px);bottom:16px;display:flex;flex-direction:column;background:var(--bg);border-radius:10px;box-shadow:var(--shadow);overflow:hidden}
-.zbtn button{width:38px;height:38px;border:0;background:none;font-size:19px;line-height:1;cursor:pointer}
-.zbtn button+button{border-top:1px solid var(--rule)}
-.zbtn button:hover{background:var(--hover)}
+.map text{fill:var(--ink);font-weight:700;paint-order:stroke;stroke:var(--sea);stroke-linejoin:round;pointer-events:none}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--ink);font-size:13px;padding:3px 8px;white-space:nowrap;transform:translate(-50%,calc(-100% - 12px));display:none}
+.tip b{font-weight:600;margin-left:6px}
+.zbtn{position:absolute;right:14px;bottom:14px;display:flex;flex-direction:column;border:1px solid var(--field);background:var(--bg)}
+.zbtn button{width:32px;height:32px;border:0;background:none;font-size:17px;line-height:1;cursor:pointer}
+.zbtn button+button{border-top:1px solid var(--field)}
+.zbtn button:hover{background:var(--tint)}
 .zbtn button:disabled{color:var(--faint);cursor:default;background:none}
-.key{position:absolute;left:var(--il);bottom:16px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mute);background:var(--bg);border-radius:999px;padding:6px 14px;box-shadow:var(--shadow)}
-.key i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.key{display:flex;align-items:center;gap:12px;padding:10px 16px;border-top:1px solid var(--rule);font-size:12px;color:var(--mute);flex:none;flex-wrap:wrap}
+.ramp{display:flex}
+.ramp div{width:74px}
+.ramp i{display:block;height:8px}
+.ramp span{display:block;margin-top:3px;white-space:nowrap}
 
-.panel{position:absolute;top:16px;bottom:16px;background:var(--bg);border-radius:16px;box-shadow:var(--shadow);overflow:auto;z-index:1}
-.card{left:16px;width:360px;padding:22px 22px 24px}
-.rank{right:16px;width:290px;display:flex;flex-direction:column;padding:14px 0 6px;overflow:hidden}
-
-/* card */
-.crumb{font-size:13px;color:var(--mute)}
-.card h2{font-size:28px;line-height:1.1;font-weight:700;letter-spacing:-.02em;margin:2px 0 18px}
-.yrs{font-size:44px;line-height:1;font-weight:600;letter-spacing:-.03em}
-.yrs span{font-size:15px;font-weight:500;color:var(--mute);letter-spacing:0;margin-left:6px}
-.bar2{height:6px;background:var(--track);border-radius:3px;margin:16px 0 6px;overflow:hidden}
-.bar2 i{display:block;height:100%;background:var(--ink);border-radius:3px}
+/* detail */
+.sub{color:var(--mute);margin:0}
+.det h2{font-size:30px;line-height:1.1;font-weight:800;letter-spacing:-.025em;margin:0 0 2px}
+.yrs{margin-top:20px;font-size:52px;line-height:1;font-weight:800;letter-spacing:-.04em}
+.yrs small{font-size:20px;font-weight:600;letter-spacing:-.01em;margin-left:4px}
+.ends{margin:6px 0 0;color:var(--mute)}
+.need{height:8px;background:var(--tint);margin:14px 0 5px;position:relative}
+.need i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
 .nl{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
-.sec{margin-top:26px}
-.sec h3{font-size:12px;font-weight:500;color:var(--mute);margin:0 0 10px}
-.tot{font-size:22px;font-weight:600;letter-spacing:-.01em}
-.tot span{font-size:13px;color:var(--mute);font-weight:500;margin-left:4px}
-.split{display:flex;height:6px;gap:2px;margin:10px 0 12px}
-.split i{border-radius:2px;background:var(--ink)}
-.parts{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;font-size:13px}
-.parts div{display:flex;justify-content:space-between;color:var(--mute)}
-.parts b{color:var(--ink);font-weight:600}
-.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:end;height:74px;gap:3px}
-.months div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:10.5px;color:var(--mute)}
-.months i{display:block;border-radius:3px 3px 0 0;background:var(--track);margin-bottom:4px}
+.det h3{font-size:14px;font-weight:700;margin:28px 0 8px;padding-top:12px;border-top:1px solid var(--ink)}
+.split{display:flex;height:22px;gap:1px;margin-bottom:6px}
+.split i{background:var(--ink)}
+.rows{margin:0}
+.rows div{display:grid;grid-template-columns:1fr auto;gap:12px;padding:5px 0;border-bottom:1px solid var(--rule)}
+.rows dt{display:flex;align-items:center;gap:8px}
+.rows dt i{width:10px;height:10px;background:var(--ink);flex:none}
+.rows dd{margin:0;font-weight:600;text-align:right}
+.rows .tot{border-bottom:0;font-weight:700}.rows .tot dd{font-weight:800}
+.facts div{grid-template-columns:1fr 82px 116px;align-items:center}
+.facts svg{display:block;width:116px;height:16px}
+.facts svg line{vector-effect:non-scaling-stroke}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:end;height:84px;gap:2px}
+.months div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:11px;color:var(--mute)}
+.months i{display:block;background:var(--land);margin-bottom:4px}
 .months .ok i{background:var(--c2)}
-.months b{display:block;font-weight:600;color:var(--ink);font-size:11px;margin-bottom:3px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
-.st span{display:block;font-size:12px;color:var(--mute)}
-.st b{display:block;font-size:22px;font-weight:600;letter-spacing:-.01em;margin-top:1px}
-.st small{font-size:12px;color:var(--mute);font-weight:500;margin-left:3px}
-.mb{position:relative;height:3px;background:var(--track);border-radius:2px;margin-top:6px}
-.mb i{position:absolute;inset:0 auto 0 0;background:var(--ink);border-radius:2px}
-.mb s{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--c0);border-radius:1px}
-.more{display:flex;flex-wrap:wrap;gap:6px}
-.more button{border:1px solid var(--rule);background:none;border-radius:999px;padding:4px 11px;font-size:13px;cursor:pointer}
-.more button:hover{background:var(--hover)}
-.more small{color:var(--mute);margin-left:5px}
+.months b{display:block;font-weight:600;color:var(--ink);margin-bottom:3px}
+.more{margin:0}
+.more div{grid-template-columns:1fr auto}
+.more button{border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--faint);cursor:pointer;text-align:left}
+.more button:hover{text-decoration-color:var(--ink)}
+.more dd{font-weight:500;color:var(--mute)}
 
-/* ranking */
-.rh{display:flex;align-items:center;gap:4px;padding:0 14px 10px}
-.rh button{border:0;background:none;padding:4px 8px;border-radius:999px;font-size:13px;color:var(--mute);cursor:pointer}
-.rh button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.rh select{margin-left:auto;border:0;background:none;font-size:13px;color:var(--mute);cursor:pointer;padding:4px 0}
-.rank input[type=search]{margin:0 14px 6px;padding:8px 12px;border:0;border-radius:10px;background:var(--hover);font-size:14px;outline:0}
-.rank ol{list-style:none;margin:0;padding:0 6px;overflow-y:auto;flex:1}
-.rank li{display:flex;align-items:center;gap:6px}
-.rank li input{width:15px;height:15px;margin:0 0 0 8px;flex:none;accent-color:var(--ink)}
-.rank li button{flex:1;display:flex;justify-content:space-between;align-items:baseline;gap:10px;border:0;background:none;padding:7px 8px;border-radius:8px;font-size:14px;text-align:left;cursor:pointer}
-.rank li button:hover{background:var(--hover)}
-.rank li button.on{background:var(--ink);color:var(--bg)}
-.rank li button.on small{color:inherit;opacity:.7}
-.rank li small{color:var(--mute);font-size:12px;margin-left:6px}
-.rank li b{font-weight:600;white-space:nowrap;font-size:13px}
-.rank li i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;vertical-align:1px}
-.rank li.avg button{font-weight:600}
+dialog{max-width:620px;border:1px solid var(--ink);border-radius:0;padding:24px 28px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0/.35)}
+dialog h2{font-size:20px;margin:0 0 10px}
+dialog ul{padding-left:18px;margin:0 0 14px}
+dialog li{margin-bottom:6px}
+dialog .x{float:right;border:1px solid var(--field);background:none;padding:4px 10px;cursor:pointer}
 
-footer{padding:18px max(16px,2vw) 28px;font-size:13px;color:var(--mute);border-top:1px solid var(--rule)}
-footer summary{cursor:pointer;color:var(--ink);width:max-content}
-footer ul{max-width:720px;padding-left:18px;margin:10px 0}
-footer li{margin-bottom:4px}
-footer a{color:inherit}
-
-@media(min-width:960px){:root{--il:392px;--ir:322px}}
+@media(max-width:1180px){main{grid-template-columns:260px minmax(0,1fr) 360px}.facts div{grid-template-columns:1fr 76px 96px}.facts svg{width:96px}}
 @media(max-width:959px){
-  :root{--il:12px;--ir:12px}
-  .stage{min-height:0;display:flex;flex-direction:column}
-  .map{position:relative;height:min(58vh,92vw);min-height:300px}
-  .fields{display:grid;grid-template-columns:repeat(3,1fr);width:100%}
-  .fd{border-left:0;border-top:1px solid var(--rule)}.fd:nth-child(-n+3){border-top:0}.fd:not(:nth-child(3n+1)){border-left:1px solid var(--rule)}
+  .app{display:block;height:auto}
+  header{display:block;padding:12px 14px 14px}
+  h1{margin:2px 0 12px}
+  form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+  .fd input,.fd select{width:100%!important}
   .fd:last-child{grid-column:span 2}
-  .zones{top:10px}.zbtn{bottom:12px}.key{bottom:12px;font-size:11px;padding:5px 10px;max-width:calc(100% - 80px)}
-  .panel{position:static;box-shadow:none;border-radius:0;width:auto;overflow:visible}
-  .card{padding:20px 16px;border-bottom:1px solid var(--rule)}
-  .rank{padding:16px 0}.rank ol{max-height:60vh}
+  .hbtn{position:absolute;top:16px;right:14px;margin:0}
+  header{position:relative}
+  main{display:flex;flex-direction:column}
+  .mapcol{order:1}.det{order:2;border:0;border-top:1px solid var(--rule);padding:18px 14px 28px}.res{order:3;border:0;border-top:1px solid var(--ink)}
+  .map{flex:none;height:min(60vh,80vw);min-height:260px}
+  .res ol{max-height:70vh}
+  .facts div{grid-template-columns:1fr 76px 96px}.facts svg{width:96px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="page">
-<header class="bar">
-  <div class="logo">Where can I quit</div>
-  <form class="fields" id="f" autocomplete="off">
-    <label class="fd"><span>Savings</span><input id="sav" type="text" inputmode="numeric"></label>
+<div class="app">
+<header>
+  <h1>Where can I quit</h1>
+  <form id="f" autocomplete="off">
+    <label class="fd"><span>Savings ($)</span><input id="sav" type="text" inputmode="numeric"></label>
     <label class="fd"><span>Age</span><input id="age" type="number" min="16" max="100"></label>
     <label class="fd"><span>People</span><input id="hh" type="number" min="1" max="8"></label>
     <label class="fd"><span>Lifestyle</span><select id="ls"><option value="frugal">Frugal</option><option value="comfortable">Comfortable</option><option value="luxury">Luxury</option></select></label>
@@ -155,29 +170,37 @@ footer a{color:inherit}
     <label class="fd"><span>Return %</span><input id="ret" type="number" step="0.5"></label>
     <label class="fd"><span>Inflation %</span><input id="inf" type="number" step="0.5"></label>
     <label class="fd"><span>Until age</span><input id="to" type="number" min="17" max="110"></label>
-    <label class="fd"><span>I spend / mo</span><input id="spend" type="text" inputmode="numeric" placeholder="Optional"></label>
+    <label class="fd"><span>I spend ($/mo)</span><input id="spend" type="text" inputmode="numeric" placeholder="Optional"></label>
     <label class="fd"><span>I live in</span><select id="home"></select></label>
   </form>
+  <button type="button" class="hbtn" id="ab">Assumptions</button>
 </header>
 
-<div class="stage">
-  <div class="map" id="map">
-    <svg id="svg" role="img" aria-label="World map of cities coloured by how long your savings would last"><g id="land"></g><g id="dots"></g><g id="over"></g></svg>
-    <div class="tip" id="tip"></div>
-    <div class="zones"><div id="zones"></div></div>
-    <div class="zbtn"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button></div>
-    <div class="key" id="key"></div>
-  </div>
-  <section class="panel card" id="art" aria-live="polite"></section>
-  <aside class="panel rank">
-    <div class="rh"><span role="group" aria-label="Show" id="mode" style="display:flex;gap:2px"><button type="button" data-v="city">Cities</button><button type="button" data-v="country">Countries</button></span><select id="sort" aria-label="Sort by"><option value="y">Longest first</option><option value="cost">Cheapest</option><option value="pm">Cleanest air</option><option value="saf">Safest</option><option value="tl">Warmest winter</option><option value="life">Longest lives</option></select></div>
-    <input id="q" type="search" placeholder="Search" aria-label="Find a city or country">
+<main>
+  <section class="col res" aria-label="Places">
+    <div class="tabs" id="mode"><button type="button" data-v="city">Cities</button><button type="button" data-v="country">Countries</button></div>
+    <div class="rtools"><input id="q" type="search" placeholder="Search" aria-label="Find a city or country"><select id="sort" aria-label="Sort by"><option value="y">Longest lasting</option><option value="cost">Cheapest</option><option value="pm">Cleanest air</option><option value="saf">Safest</option><option value="tl">Warmest winter</option><option value="life">Longest lives</option></select></div>
+    <div class="rhead"><span id="rh1">City</span><span id="rh2">Years</span></div>
     <ol id="list"></ol>
-  </aside>
+  </section>
+
+  <section class="mapcol" aria-label="Map">
+    <div class="tabs" id="zones"></div>
+    <div class="map" id="map">
+      <svg id="svg" role="img" aria-label="World map of cities coloured by how long your savings would last"><g id="land"></g><g id="dots"></g><g id="over"></g></svg>
+      <div class="tip" id="tip"></div>
+      <div class="zbtn"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button></div>
+    </div>
+    <div class="key" id="key"></div>
+  </section>
+
+  <section class="col det" id="art" aria-live="polite"></section>
+</main>
 </div>
 
-<footer>
-  <details><summary>Assumptions</summary>
+<dialog id="dlg">
+  <button type="button" class="x" id="dx">Close</button>
+  <h2>Assumptions</h2>
   <ul>
     <li>The baseline is one person living comfortably in New York, spending $650 on food, $300 on going out, $300 on other things, $230 on bills and $130 on transit each month. Other cities are scaled by their prices, not counting rent.</li>
     <li>Frugal spending is 60% of comfortable, and luxury is 220%. Each extra person adds 75%.</li>
@@ -189,10 +212,8 @@ footer a{color:inherit}
     <li>Monthly temperatures are estimated from each city's coldest and warmest months.</li>
     <li>All figures are rounded estimates from 2024–25, not live prices.</li>
   </ul>
-  </details>
-  <p><a href="https://github.com/Cabaretman/where-can-i-quit">Source</a></p>
-</footer>
-</div>
+  <p><a href="https://github.com/Cabaretman/where-can-i-quit">Source code and data</a></p>
+</dialog>
 
 <script>
 {
@@ -218,10 +239,10 @@ const NUMV = ['pop','r1','r3','ci','pm','saf','tl','th','rain','lat'];
 const NUMC = ['hcCost','life','docs','uhc','gas','car','ins','hdi'];
 const mean = (arr, k) => arr.reduce((s,o) => s + o[k], 0) / arr.length;
 
-const cityPlace = v => ({kind:'city', id:v.id, name:v.name, sub:C[v.cc].name, c:C[v.cc], v, ccs:[v.cc]});
+const cityPlace = v => ({kind:'city', id:v.id, name:v.name, c:C[v.cc], v, ccs:[v.cc]});
 function countryPlace(cc){
   const c = C[cc], v = {}; NUMV.forEach(k => v[k] = mean(c.cities, k));
-  return {kind:'country', id:'country-' + cc.toLowerCase(), name:c.name, sub:c.cities.length > 1 ? c.cities.length + ' cities' : c.cities[0].name, c, v, list:c.cities, ccs:[cc]};
+  return {kind:'country', id:'country-' + cc.toLowerCase(), name:c.name, c, v, list:c.cities, ccs:[cc]};
 }
 function multiPlace(ccs){
   const ps = ccs.map(countryPlace), v = {}, c = {};
@@ -242,7 +263,7 @@ let S = {...DEF};
 try { Object.assign(S, JSON.parse(localStorage.getItem('wciq.v2') || '{}')); } catch(e) {}
 const save = () => { try { localStorage.setItem('wciq.v2', JSON.stringify(S)); } catch(e) {} };
 const num = (v, d) => { const n = parseFloat(String(v).replace(/[^0-9.\-]/g, '')); return isFinite(n) ? n : d; };
-const grp = v => { const n = num(v, NaN); return isFinite(n) ? '$' + Math.round(n).toLocaleString('en-US') : ''; };
+const grp = v => { const n = num(v, NaN); return isFinite(n) ? Math.round(n).toLocaleString('en-US') : ''; };
 let sel = null, multi = new Set();
 
 // model
@@ -280,26 +301,18 @@ function years(M, F){
   return -Math.log(1 - F.B * F.rr / M) / Math.log(1 + F.rr) / 12;
 }
 const need = (M, F) => Math.abs(F.rr) < 1e-9 ? M * F.N : M * (1 - Math.pow(1 + F.rr, -F.N)) / F.rr;
-const yShort = y => !isFinite(y) ? '∞' : y >= 100 ? '100+' : (y < 10 ? y.toFixed(1) : Math.round(y)) + ' yrs';
+const yShort = y => !isFinite(y) ? '∞' : y >= 100 ? '100+' : y < 10 ? y.toFixed(1) : String(Math.round(y));
 const band = (y, F) => !isFinite(y) ? 3 : F.age + y >= F.to ? 2 : F.age + y >= F.to - 15 ? 1 : 0;
 
 // controls
 const ccSorted = Object.values(C).sort((a,b) => a.name.localeCompare(b.name));
 $('#home').innerHTML = ccSorted.map(c => `<optgroup label="${esc(c.name)}">${c.cities.map(v => `<option value="${v.id}">${esc(v.name)}</option>`).join('')}</optgroup>`).join('');
 const fields = ['sav','age','hh','ls','car','ret','inf','to','spend','home'];
-const ZONES = [['all','World',null],['am','Americas',['North America','Latin America']],['eu','Europe',['Europe']],['mea','Africa & Middle East',['Middle East','Africa']],['as','Asia',['South Asia','East Asia','Southeast Asia','Central Asia']],['oc','Oceania',['Oceania']]];
-const zoneOf = cc => (ZONES.find(z => z[2] && z[2].includes(C[cc].region)) || ZONES[0])[0];
+const ZONES = [['all','World',null],['am','Americas',['North America','Latin America']],['eu','Europe',['Europe']],['mea','Africa and Middle East',['Middle East','Africa']],['as','Asia',['South Asia','East Asia','Southeast Asia','Central Asia']],['oc','Oceania',['Oceania']]];
 $('#zones').innerHTML = ZONES.map(([k,l]) => `<button type="button" data-z="${k}">${l}</button>`).join('');
-const meas = document.createElement('canvas').getContext('2d');
-function fit(el){
-  const cs = getComputedStyle(el); meas.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-  const t = el.tagName === 'SELECT' ? el.options[el.selectedIndex]?.text || '' : el.value || el.placeholder || ' ';
-  el.style.width = Math.ceil(meas.measureText(t).width + (el.tagName === 'SELECT' ? 16 : 4)) + 'px';
-}
-const fitAll = () => document.querySelectorAll('.fd input,.fd select').forEach(fit);
 function toForm(){
   fields.forEach(k => $('#'+k).value = (k === 'sav' || k === 'spend') ? grp(S[k]) : S[k]);
-  $('#sort').value = S.sort; fitAll();
+  $('#sort').value = S.sort;
   document.querySelectorAll('#mode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === S.mode));
   document.querySelectorAll('#zones button').forEach(b => b.setAttribute('aria-pressed', b.dataset.z === S.zone));
 }
@@ -308,23 +321,19 @@ function toForm(){
 const svg = $('#svg');
 $('#land').innerHTML = MAP.land.map(([n,d]) => `<path d="${d}" data-n="${n}"/>`).join('');
 let vb = [0, 0, MAP.w, MAP.h], anim = 0;
-const W = () => svg.clientWidth || 1000, H = () => svg.clientHeight || 500;
+const W = () => svg.clientWidth || 800, H = () => svg.clientHeight || 400;
 const pxPerUnit = () => W() / vb[2];
-function insets(){
-  const wide = innerWidth >= 960;
-  return wide ? {l: 392, r: 322, t: 64, b: 56} : {l: 12, r: 12, t: 52, b: 48};
-}
 function fitBox(bx, by, bw, bh){
-  const ins = insets(), fw = Math.max(50, W() - ins.l - ins.r), fh = Math.max(50, H() - ins.t - ins.b);
-  const s = Math.min(fw / bw, fh / bh), vw = W() / s, vh = H() / s;
-  return [bx - (ins.l + (fw - bw * s) / 2) / s, by - (ins.t + (fh - bh * s) / 2) / s, vw, vh];
+  const pad = 20, fw = Math.max(50, W() - 2 * pad), fh = Math.max(50, H() - 2 * pad);
+  const s = Math.min(fw / bw, fh / bh);
+  return [bx - (pad + (fw - bw * s) / 2) / s, by - (pad + (fh - bh * s) / 2) / s, W() / s, H() / s];
 }
 const worldBox = () => fitBox(0, 0, MAP.w, MAP.h);
 function zoneBox(z){
   const zz = ZONES.find(a => a[0] === z);
   if (!zz || !zz[2]) return worldBox();
   const pts = cities.filter(v => zz[2].includes(C[v.cc].region));
-  const x0 = Math.min(...pts.map(v => v.x)) - 15, x1 = Math.max(...pts.map(v => v.x)) + 15, y0 = Math.min(...pts.map(v => v.y)) - 15, y1 = Math.max(...pts.map(v => v.y)) + 15;
+  const x0 = Math.min(...pts.map(v => v.x)) - 12, x1 = Math.max(...pts.map(v => v.x)) + 12, y0 = Math.min(...pts.map(v => v.y)) - 12, y1 = Math.max(...pts.map(v => v.y)) + 12;
   return fitBox(x0, y0, x1 - x0, y1 - y0);
 }
 const MINW = 40;
@@ -336,14 +345,15 @@ function clampVB(b){
 }
 function setVB(b){ vb = b; svg.setAttribute('viewBox', b.join(' ')); drawDots(); zoomButtons(); }
 function animateTo(to){
-  const from = vb.slice(), t0 = performance.now(), dur = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 450;
+  const from = vb.slice(), t0 = performance.now(), dur = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 400;
   cancelAnimationFrame(anim);
   const step = t => { const e = dur ? Math.min(1, (t - t0) / dur) : 1, k = e < .5 ? 2 * e * e : 1 - Math.pow(-2 * e + 2, 2) / 2;
     setVB(from.map((a,i) => a + (to[i] - a) * k)); if (e < 1) anim = requestAnimationFrame(step); };
   anim = requestAnimationFrame(step);
 }
 const zoomTo = z => animateTo(zoneBox(z));
-const focusCity = v => animateTo(fitBox(v.x - 45, v.y - 25, 90, 50));
+const cityBox = v => fitBox(v.x - 40, v.y - 22, 80, 44);
+const focusCity = v => animateTo(cityBox(v));
 function zoomAt(f, cx, cy){
   const b = clampVB([0, 0, vb[2] * f]), r = b[2] / vb[2];
   return clampVB([cx - (cx - vb[0]) * r, cy - (cy - vb[1]) * r, b[2]]);
@@ -381,13 +391,13 @@ function panPinch(e){
 let yrsById = {}, hover = null;
 function drawDots(){
   const s = 1 / pxPerUnit(), F = fin(), selId = sel && sel.kind === 'city' ? sel.id : null, small = W() < 600;
-  $('#dots').innerHTML = cities.map(v => `<circle cx="${v.x}" cy="${v.y}" r="${(small ? 3 : 4) * s}" stroke-width="${1.2 * s}" fill="var(--c${band(yrsById[v.id], F)})"/>`).join('');
+  $('#dots').innerHTML = cities.map(v => `<circle cx="${v.x}" cy="${v.y}" r="${(small ? 3 : 4) * s}" stroke-width="${1 * s}" fill="var(--c${band(yrsById[v.id], F)})"/>`).join('');
   let over = '';
   if (selId) {
     const v = cities.find(o => o.id === selId), fs = 13 * s;
-    over += `<circle class="ring" cx="${v.x}" cy="${v.y}" r="${8 * s}" stroke-width="${2 * s}"/><text x="${v.x + 13 * s}" y="${v.y + fs * .35}" font-size="${fs}" stroke-width="${4 * s}">${esc(v.name)}</text>`;
+    over += `<circle class="ring" cx="${v.x}" cy="${v.y}" r="${7.5 * s}" stroke-width="${1.6 * s}"/><text x="${v.x + 11 * s}" y="${v.y + fs * .35}" font-size="${fs}" stroke-width="${3.5 * s}">${esc(v.name)}</text>`;
   }
-  if (hover && hover.id !== selId) over += `<circle class="ring" cx="${hover.x}" cy="${hover.y}" r="${7 * s}" stroke-width="${1.5 * s}"/>`;
+  if (hover && hover.id !== selId) over += `<circle class="ring" cx="${hover.x}" cy="${hover.y}" r="${7 * s}" stroke-width="${1.2 * s}"/>`;
   $('#over').innerHTML = over;
   const on = new Set(sel ? sel.ccs.map(cc => C[cc].num) : []);
   document.querySelectorAll('#land path').forEach(p => p.classList.toggle('on', on.has(p.dataset.n)));
@@ -406,64 +416,79 @@ svg.addEventListener('pointermove', e => {
   if (!v) { tip.style.display = 'none'; svg.style.cursor = ''; return; }
   svg.style.cursor = 'pointer';
   const y = yrsById[v.id];
-  tip.innerHTML = `${esc(v.name)} <small>${isFinite(y) ? yShort(y) : '∞'}</small>`;
+  tip.innerHTML = `${esc(v.name)}<b>${isFinite(y) ? yShort(y) + ' yrs' : '∞'}</b>`;
   tip.style.display = 'block'; tip.style.left = (v.x - vb[0]) * pxPerUnit() + 'px'; tip.style.top = (v.y - vb[1]) * pxPerUnit() + 'px';
 });
 svg.addEventListener('pointerleave', () => { hover = null; tip.style.display = 'none'; drawDots(); });
 svg.addEventListener('click', e => { if (moved) { moved = false; return; } const v = nearest(e); if (v) select(cityPlace(v)); });
-let lastW = 0;
-const mapObs = new ResizeObserver(() => { if (Math.abs(W() - lastW) > 1) { lastW = W(); setVB(S.zone ? zoneBox(S.zone) : clampVB(vb)); } else drawDots(); });
-mapObs.observe(svg);
+let lastW = 0, lastH = 0;
+new ResizeObserver(() => {
+  if (Math.abs(W() - lastW) > 1 || Math.abs(H() - lastH) > 1) { lastW = W(); lastH = H(); setVB(S.zone ? zoneBox(S.zone) : sel && sel.kind === 'city' ? cityBox(sel.v) : clampVB(vb)); }
+}).observe(svg);
 
-// card
+// detail
+let dist = {};
+function strip(key, val){
+  const a = dist[key], lo = a.lo, hi = a.hi, x = t => Math.max(1, Math.min(99, (t - lo) / (hi - lo) * 100));
+  return `<svg viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="100" y1="8" y2="8" stroke="var(--rule)"/>${a.v.map(t => `<line x1="${x(t)}" x2="${x(t)}" y1="4" y2="12" stroke="var(--faint)" stroke-width="1"/>`).join('')}<line x1="${x(val)}" x2="${x(val)}" y1="0" y2="16" stroke="var(--ink)" stroke-width="2.5"/></svg>`;
+}
 function temps(v){ const mid = (v.tl + v.th) / 2, amp = (v.th - v.tl) / 2, pk = v.lat >= 0 ? 6.5 : .5; return MONTHS.map((m,i) => mid + amp * Math.cos(2 * Math.PI * (i - pk) / 12)); }
 function write(F){
   const p = sel, v = p.v, k = p.c, c = cost(p), y = years(c.total, F), o = c.o, end = F.age + y;
   const nd = need(c.total, F), got = Math.min(1, F.B / nd);
-  const parts = [[`Rent`,o.rent],['Food',o.food],[S.car === '1' ? 'Car' : 'Transport',o.move],['Bills',o.bills],['Health',o.health],['Going out',o.fun],['Other',o.other]];
+  const parts = [[`Rent, ${c.beds} bed`,o.rent],['Food',o.food],[S.car === '1' ? 'Car and transport' : 'Transport',o.move],['Bills',o.bills],['Health cover',o.health],['Going out',o.fun],['Other',o.other]];
+  const op = [1,.72,.54,.4,.3,.21,.13];
   const T = temps(v), lo = Math.min(...T, 0), hi = Math.max(...T, 30);
-  const mb = (f, mark) => `<div class="mb"><i style="width:${Math.max(2, Math.min(100, f * 100))}%"></i>${mark != null ? `<s style="left:${mark * 100}%"></s>` : ''}</div>`;
-  const st = (l, val, bar = '', t = '') => `<div class="st"${t ? ` title="${t}"` : ''}><span>${l}</span><b>${val}</b>${bar}</div>`;
+  const fact = (l, val, key, raw) => `<div><dt>${l}</dt><dd>${val}</dd>${strip(key, raw)}</div>`;
   let more = [];
-  if (p.kind === 'city') more = [...k.cities.filter(q => q.id !== p.id).map(q => [q.id, q.name, yShort(yrsById[q.id])]), ...(k.cities.length > 1 ? [[countryPlace(k.cc).id, 'All of ' + k.name, '']] : [])];
+  if (p.kind === 'city') more = [...k.cities.filter(q => q.id !== p.id).map(q => [q.id, q.name, yShort(yrsById[q.id])]), ...(k.cities.length > 1 ? [[countryPlace(k.cc).id, 'Country average', '']] : [])];
   else if (p.kind === 'country' && p.list.length > 1) more = p.list.map(q => [q.id, q.name, yShort(yrsById[q.id])]);
   else if (p.kind === 'multi') more = p.list.map(q => [q.id, q.name, '']);
+  const yv = !isFinite(y) ? 'Never runs out' : y < 1 ? 'Under a year' : `${y < 10 ? y.toFixed(1) : Math.round(y)}<small>years</small>`;
   $('#art').innerHTML =
-    `<div class="crumb">${p.kind === 'city' ? esc(k.name) : p.kind === 'country' ? (p.list.length > 1 ? 'Average of ' + p.list.length + ' cities' : esc(k.region)) : 'Average'}</div>` +
-    `<h2>${esc(p.name)}</h2>` +
-    `<div class="yrs">${!isFinite(y) ? 'Forever' : y < 1 ? '&lt;1 yr' : (y < 10 ? y.toFixed(1) : Math.round(y)) + ' yrs'}${isFinite(y) ? `<span>${end >= 100 ? 'past age 100' : 'until age ' + Math.floor(end)}</span>` : ''}</div>` +
-    `<div class="bar2"><i style="width:${got * 100}%"></i></div><div class="nl"><span>${usdS(F.B)} saved</span><span>${got >= 1 ? 'Enough for age ' + F.to : usdS(nd) + ' needed for age ' + F.to}</span></div>` +
-    `<div class="sec"><h3>Monthly cost</h3><div class="tot">${usd(c.total)}<span>${c.beds}-bed${ratio !== 1 ? ' · your spending' : ''}</span></div>` +
-      `<div class="split">${parts.map(([l,val],i) => `<i style="flex:${val};opacity:${[.92,.62,.46,.36,.28,.2,.14][i]}" title="${l}: ${usd(val)}"></i>`).join('')}</div>` +
-      `<div class="parts">${parts.map(([l,val]) => `<div><span>${l}</span><b>${usd(val)}</b></div>`).join('')}</div></div>` +
-    `<div class="sec"><h3>Temperature</h3><div class="months">${T.map((t,i) => `<div class="${t >= 15 && t <= 26 ? 'ok' : ''}" title="${MONTHS[i]}: about ${Math.round(t)}°C"><b>${Math.round(t)}°</b><i style="height:${Math.max(4, (t - lo) / (hi - lo) * 40)}px"></i>${MONTHS[i][0]}</div>`).join('')}</div></div>` +
-    `<div class="sec stats">` +
-      st('Air (PM2.5)', Math.round(v.pm), mb(v.pm / 60, 5 / 60), 'Yearly average in µg/m³. The red line is the WHO limit of 5.') +
-      st('Safety', Math.round(v.saf) + '<small>/100</small>', mb(v.saf / 100)) +
-      st('Life expectancy', k.life.toFixed(0), mb((k.life - 50) / 40)) +
-      st('Rain', (Math.round(v.rain / 10) * 10).toLocaleString('en-US') + '<small>mm</small>', mb(v.rain / 3000)) +
-      st('Health cover', usd(o.health) + '<small>/mo</small>') +
-      st('Car', usd(carCost(p)) + '<small>/mo</small>') +
-    `</div>` +
-    (more.length ? `<div class="sec"><h3>${p.kind === 'city' ? 'Also in ' + esc(k.name) : 'Included'}</h3><div class="more">${more.map(([id,n,yy]) => `<button type="button" data-id="${id}">${esc(n)}${yy ? `<small>${yy}</small>` : ''}</button>`).join('')}</div></div>` : '');
+    `<h2>${esc(p.name)}</h2><p class="sub">${p.kind === 'city' ? esc(k.name) : p.kind === 'country' ? (p.list.length > 1 ? 'Average of ' + p.list.length + ' cities' : esc(p.list[0].name)) : 'Average of ' + p.list.length + ' countries'}</p>` +
+    `<div class="yrs">${yv}</div>` +
+    (isFinite(y) ? `<p class="ends">${end >= 100 ? 'Lasts past 100' : 'Runs out at ' + Math.floor(end)}</p>` : '') +
+    `<div class="need"><i style="width:${got * 100}%"></i></div><div class="nl"><span>${usdS(F.B)} saved</span><span>${got >= 1 ? 'Enough to ' + F.to : usdS(nd) + ' to reach ' + F.to}</span></div>` +
+    `<h3>A month here</h3>` +
+    `<div class="split">${parts.map(([l,val],i) => `<i style="flex:${val};opacity:${op[i]}" title="${l}: ${usd(val)}"></i>`).join('')}</div>` +
+    `<dl class="rows">${parts.map(([l,val],i) => `<div><dt><i style="opacity:${op[i]}"></i>${l}</dt><dd>${usd(val)}</dd></div>`).join('')}<div class="tot"><dt>Total</dt><dd>${usd(c.total)}</dd></div></dl>` +
+    `<h3>Compared with ${cities.length} cities</h3>` +
+    `<dl class="rows facts">` +
+      fact('Monthly cost', usd(c.total), 'cost', c.total) +
+      fact('PM2.5 (µg/m³)', Math.round(v.pm), 'pm', v.pm) +
+      fact('Safety index', Math.round(v.saf), 'saf', v.saf) +
+      fact('Life expectancy', k.life.toFixed(0), 'life', k.life) +
+      fact('Coldest month', Math.round(v.tl) + '°C', 'tl', v.tl) +
+      fact('Warmest month', Math.round(v.th) + '°C', 'th', v.th) +
+      fact('Rain per year', (Math.round(v.rain / 10) * 10).toLocaleString('en-US') + ' mm', 'rain', v.rain) +
+      fact('Health cover', usd(o.health), 'health', o.health) +
+      fact('Running a car', usd(carCost(p)), 'car', carCost(p)) +
+    `</dl>` +
+    `<h3>Average temperature</h3><div class="months">${T.map((t,i) => `<div class="${t >= 15 && t <= 26 ? 'ok' : ''}" title="${MONTHS[i]}: about ${Math.round(t)}°C"><b>${Math.round(t)}°</b><i style="height:${Math.max(3, (t - lo) / (hi - lo) * 46)}px"></i>${MONTHS[i][0]}</div>`).join('')}</div>` +
+    (more.length ? `<h3>${p.kind === 'city' ? 'Elsewhere in ' + esc(k.name) : 'Included'}</h3><dl class="rows more">${more.map(([id,n,yy]) => `<div><dt><button type="button" data-id="${id}">${esc(n)}</button></dt><dd>${yy ? yy + (isFinite(+yy) ? ' yrs' : '') : ''}</dd></div>`).join('')}</dl>` : '');
 }
 
-// ranking
+// results
 const SORTF = {y:p => isFinite(p.y) ? p.y : 1e9, cost:p => -p.cost, pm:p => -p.v.pm, saf:p => p.v.saf, tl:p => p.v.tl, life:p => p.c.life};
-const SORTV = {y:p => yShort(p.y), cost:p => usd(p.cost), pm:p => Math.round(p.v.pm), saf:p => Math.round(p.v.saf), tl:p => Math.round(p.v.tl) + '°', life:p => p.c.life.toFixed(0)};
+const SORTV = {y:p => yShort(p.y), cost:p => usd(p.cost), pm:p => Math.round(p.v.pm), saf:p => Math.round(p.v.saf), tl:p => Math.round(p.v.tl) + '°C', life:p => p.c.life.toFixed(0)};
+const SORTH = {y:'Years', cost:'Per month', pm:'PM2.5', saf:'Safety', tl:'Coldest month', life:'Life exp.'};
 function renderList(F){
   const isC = S.mode === 'country', q = slug($('#q').value), zz = ZONES.find(z => z[0] === S.zone) || ZONES[0];
   let rows = isC ? ccSorted.map(c => countryPlace(c.cc)) : cities.map(cityPlace);
   rows = rows.filter(p => (!zz[2] || zz[2].includes(p.c.region)) && (!q || slug(p.name + ' ' + p.c.name).includes(q)));
   rows.forEach(p => { p.cost = cost(p).total; p.y = years(p.cost, F); });
   const f = SORTF[S.sort]; rows.sort((a,b) => f(b) - f(a) || a.cost - b.cost);
+  $('#rh1').textContent = isC ? 'Country' : 'City';
+  $('#rh2').textContent = SORTH[S.sort];
   let html = '';
-  if (isC && multi.size > 1) { const m = multiPlace([...multi]); m.y = years(cost(m).total, F); html += `<li class="avg"><span style="width:23px;flex:none"></span><button type="button" data-id="multi" class="${sel.kind === 'multi' ? 'on' : ''}"><span>${esc(m.name)}</span><b>${yShort(m.y)}</b></button></li>`; }
-  html += rows.map(p => `<li>${isC ? `<input type="checkbox" data-cc="${p.c.cc}" aria-label="Average ${esc(p.name)} with other countries" title="Average" ${multi.has(p.c.cc) ? 'checked' : ''}>` : ''}<button type="button" data-id="${p.id}" class="${sel.id === p.id ? 'on' : ''}"><span><i style="background:var(--c${band(p.y, F)})"></i>${esc(p.name)}${isC ? '' : `<small>${esc(p.c.name)}</small>`}</span><b>${SORTV[S.sort](p)}</b></button></li>`).join('');
+  if (isC && multi.size > 1) { const m = multiPlace([...multi]); m.y = years(cost(m).total, F); html += `<li class="avg"><button type="button" data-id="multi" class="${sel.kind === 'multi' ? 'on' : ''}"><span>Average of ${multi.size}</span><b>${yShort(m.y)}</b></button></li>`; }
+  html += rows.map(p => `<li>${isC ? `<input type="checkbox" data-cc="${p.c.cc}" aria-label="Average ${esc(p.name)} with other countries" title="Add to average" ${multi.has(p.c.cc) ? 'checked' : ''}>` : ''}<button type="button" data-id="${p.id}" class="${sel.id === p.id ? 'on' : ''}"><span><i style="background:var(--c${band(p.y, F)})"></i>${esc(p.name)}${isC ? '' : `<small>${esc(p.c.name)}</small>`}</span><b>${SORTV[S.sort](p)}</b></button></li>`).join('');
   $('#list').innerHTML = html;
 }
 function renderKey(F){
-  $('#key').innerHTML = [`Out before ${F.to - 15}`, `Out before ${F.to}`, `Lasts to ${F.to}`, 'Never runs out'].map((l,i) => `<span><i style="background:var(--c${i})"></i>${l}</span>`).join('');
+  const a = F.to - 15;
+  $('#key').innerHTML = `<span>Money runs out</span><div class="ramp">${[`before ${a}`, `${a} to ${F.to}`, `after ${F.to}`, 'never'].map((l,i) => `<div><i style="background:var(--c${i})"></i><span>${l}</span></div>`).join('')}</div>`;
 }
 
 function render(){
@@ -471,7 +496,13 @@ function render(){
   ratio = 1;
   const sp = num(S.spend, 0), hp = byId(S.home);
   if (sp > 0 && hp) ratio = sp / rawCost(hp).total;
-  yrsById = {}; cities.forEach(v => yrsById[v.id] = years(cost(cityPlace(v)).total, F));
+  yrsById = {};
+  const acc = {cost:[], pm:[], saf:[], life:[], tl:[], th:[], rain:[], health:[], car:[]};
+  cities.forEach(v => {
+    const p = cityPlace(v), c = cost(p); yrsById[v.id] = years(c.total, F);
+    acc.cost.push(c.total); acc.pm.push(v.pm); acc.saf.push(v.saf); acc.life.push(p.c.life); acc.tl.push(v.tl); acc.th.push(v.th); acc.rain.push(v.rain); acc.health.push(c.o.health); acc.car.push(carCost(p));
+  });
+  dist = {}; for (const k in acc) dist[k] = {v: acc[k], lo: Math.min(...acc[k]), hi: Math.max(...acc[k])};
   renderKey(F); drawDots(); write(F); renderList(F); save();
 }
 function select(p, zoom){
@@ -479,17 +510,17 @@ function select(p, zoom){
   if (p.kind !== 'multi') { S.sel = p.id; if (location.hash.slice(1) !== p.id) history.replaceState(null, '', '#' + p.id); }
   if (zoom && p.kind === 'city') { S.zone = ''; toForm(); focusCity(p.v); }
   render();
+  $('#art').scrollTop = 0;
   if (zoom && innerWidth < 960) $('#map').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
 }
 
 $('#f').addEventListener('input', e => {
-  fields.forEach(k => S[k] = $('#'+k).value); fit(e.target);
+  fields.forEach(k => S[k] = $('#'+k).value);
   if (e.target.id === 'home') { const v = cities.find(o => o.id === S.home); if (v) { select(cityPlace(v), true); return; } }
   render();
 });
-$('#f').addEventListener('focusout', e => { if (e.target.id === 'sav' || e.target.id === 'spend') { e.target.value = grp(e.target.value); fit(e.target); } });
+$('#f').addEventListener('focusout', e => { if (e.target.id === 'sav' || e.target.id === 'spend') e.target.value = grp(e.target.value); });
 $('#f').addEventListener('submit', e => e.preventDefault());
-if (document.fonts) document.fonts.ready.then(fitAll);
 $('#zones').addEventListener('click', e => { const b = e.target.closest('button[data-z]'); if (!b) return; S.zone = b.dataset.z; toForm(); zoomTo(S.zone); render(); });
 $('#mode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.mode = b.dataset.v; toForm(); render(); });
 $('#sort').addEventListener('change', e => { S.sort = e.target.value; render(); });
@@ -501,10 +532,12 @@ $('#list').addEventListener('click', e => {
 });
 $('#art').addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if (b) select(byId(b.dataset.id), true); });
 window.addEventListener('hashchange', () => { const p = byId(location.hash.slice(1)); if (p && p.id !== sel.id) select(p, true); });
+$('#ab').addEventListener('click', () => $('#dlg').showModal());
+$('#dx').addEventListener('click', () => $('#dlg').close());
 
 toForm();
 sel = byId(location.hash.slice(1)) || byId(S.sel) || byId('lisbon');
-lastW = W(); vb = S.zone ? zoneBox(S.zone) : (sel.kind === 'city' ? fitBox(sel.v.x - 45, sel.v.y - 25, 90, 50) : worldBox());
+lastW = W(); lastH = H(); vb = S.zone ? zoneBox(S.zone) : (sel.kind === 'city' ? cityBox(sel.v) : worldBox());
 svg.setAttribute('viewBox', vb.join(' ')); zoomButtons();
 render();
 }
