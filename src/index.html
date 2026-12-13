@@ -41,7 +41,7 @@ form{display:flex;flex-wrap:wrap;gap:10px;flex:1}
 .fd input::-webkit-outer-spin-button,.fd input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .fd input[type=number]{-moz-appearance:textfield}
 .fd input::placeholder{color:var(--faint);font-weight:400}
-#sav{width:110px}#age,#hh{width:54px}#ls{width:132px}#car{width:68px}#ret,#inf{width:70px}#to{width:72px}#spend{width:104px}#home{width:160px}
+#sav{width:110px}#age,#hh{width:54px}#ls{width:132px}#ret,#inf{width:70px}#to{width:72px}#spend{width:104px}#home{width:160px}
 .hbtn{margin:0 0 7px auto;border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--mute)}
 .hbtn:hover{color:var(--ink)}
 
@@ -131,7 +131,13 @@ main{display:grid;grid-template-columns:300px minmax(0,1fr) 400px;min-height:0}
 .more button:hover{text-decoration-color:var(--ink)}
 .more dd{font-weight:500;color:var(--mute)}
 
-dialog{max-width:620px;border:1px solid var(--ink);border-radius:0;padding:24px 28px;background:var(--bg);color:var(--ink)}
+.src{list-style:none;padding:0;margin:0;font-size:12.5px;color:var(--mute)}
+.src li{padding:4px 0;border-bottom:1px solid var(--rule)}
+.src li span{color:var(--ink);font-weight:600;margin-right:4px}
+.src a{color:inherit}
+.rows dd.est{color:var(--mute)}
+dialog h3{font-size:14px;margin:18px 0 6px}
+dialog{max-width:680px;max-height:85vh;font-size:13.5px;border:1px solid var(--ink);border-radius:0;padding:24px 28px;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:rgb(0 0 0/.35)}
 dialog h2{font-size:20px;margin:0 0 10px}
 dialog ul{padding-left:18px;margin:0 0 14px}
@@ -166,20 +172,19 @@ dialog .x{float:right;border:1px solid var(--field);background:none;padding:4px 
     <label class="fd"><span>Age</span><input id="age" type="number" min="16" max="100"></label>
     <label class="fd"><span>People</span><input id="hh" type="number" min="1" max="8"></label>
     <label class="fd"><span>Lifestyle</span><select id="ls"><option value="frugal">Frugal</option><option value="comfortable">Comfortable</option><option value="luxury">Luxury</option></select></label>
-    <label class="fd"><span>Car</span><select id="car"><option value="0">No</option><option value="1">Yes</option></select></label>
     <label class="fd"><span>Return %</span><input id="ret" type="number" step="0.5"></label>
     <label class="fd"><span>Inflation %</span><input id="inf" type="number" step="0.5"></label>
     <label class="fd"><span>Until age</span><input id="to" type="number" min="17" max="110"></label>
     <label class="fd"><span>I spend ($/mo)</span><input id="spend" type="text" inputmode="numeric" placeholder="Optional"></label>
     <label class="fd"><span>I live in</span><select id="home"></select></label>
   </form>
-  <button type="button" class="hbtn" id="ab">Assumptions</button>
+  <button type="button" class="hbtn" id="ab">Sources</button>
 </header>
 
 <main>
   <section class="col res" aria-label="Places">
     <div class="tabs" id="mode"><button type="button" data-v="city">Cities</button><button type="button" data-v="country">Countries</button></div>
-    <div class="rtools"><input id="q" type="search" placeholder="Search" aria-label="Find a city or country"><select id="sort" aria-label="Sort by"><option value="y">Longest lasting</option><option value="cost">Cheapest</option><option value="pm">Cleanest air</option><option value="saf">Safest</option><option value="tl">Warmest winter</option><option value="life">Longest lives</option></select></div>
+    <div class="rtools"><input id="q" type="search" placeholder="Search" aria-label="Find a city or country"><select id="sort" aria-label="Sort by"><option value="y">Longest lasting</option><option value="cost">Cheapest</option><option value="pm">Cleanest air</option><option value="hom">Fewest homicides</option><option value="tl">Warmest winter</option><option value="life">Longest lives</option></select></div>
     <div class="rhead"><span id="rh1">City</span><span id="rh2">Years</span></div>
     <ol id="list"></ol>
   </section>
@@ -200,19 +205,8 @@ dialog .x{float:right;border:1px solid var(--field);background:none;padding:4px 
 
 <dialog id="dlg">
   <button type="button" class="x" id="dx">Close</button>
-  <h2>Assumptions</h2>
-  <ul>
-    <li>The baseline is one person living comfortably in New York, spending $650 on food, $300 on going out, $300 on other things, $230 on bills and $130 on transit each month. Other cities are scaled by their prices, not counting rent.</li>
-    <li>Frugal spending is 60% of comfortable, and luxury is 220%. Each extra person adds 75%.</li>
-    <li>Rent is for a flat in the centre with one bedroom for one person, two for two, three for three or four people, and four for five or more. Frugal means one bedroom fewer, outside the centre. Luxury means one bedroom more.</li>
-    <li>Health cover is a typical premium for an adult under 40. It's 1.3 times that in your 40s, 1.8 times in your 50s and 2.4 times from 60. Public systems often require residency.</li>
-    <li>Car costs include depreciation of 12% of a new compact car's price per year, insurance, 80 litres of petrol a month, and parking and upkeep.</li>
-    <li>Money is withdrawn monthly, with the returns and inflation you enter. Tax, pensions and other income aren't included.</li>
-    <li>A country's figures are the average of its cities listed here.</li>
-    <li>Monthly temperatures are estimated from each city's coldest and warmest months.</li>
-    <li>All figures are rounded estimates from 2024–25, not live prices.</li>
-  </ul>
-  <p><a href="https://github.com/Cabaretman/where-can-i-quit">Source code and data</a></p>
+  <h2>Sources and method</h2>
+  <div id="srcs"></div>
 </dialog>
 
 <script>
@@ -226,27 +220,31 @@ const usdS = v => v >= 1e6 ? '$' + (Math.round(v / 1e5) / 10) + 'M' : '$' + Math
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
 // data
-const CK = ['cc','name','num','region','hc','hcCost','life','docs','uhc','gas','car','ins','drive','hdi'];
-const VK = ['name','cc','lat','lon','pop','r1','r3','ci','pm','saf','tl','th','rain'];
-const C = {}; D.countries.forEach(a => { const o = {}; CK.forEach((k,i) => o[k] = a[i]); o.cities = []; C[o.cc] = o; });
+const SRC = D.sources;
+const C = {}; D.countries.forEach(o => { C[o.cc] = {...o, cities: [], life: o.life[0], hcCost: o.health[0], pli: o.pli[0]}; });
 function proj(lon, lat){
   const M = Math.sqrt(3) / 2, A1 = 1.340264, A2 = -0.081106, A3 = 0.000893, A4 = 0.003796;
   const lam = lon * Math.PI / 180, l = Math.asin(M * Math.sin(lat * Math.PI / 180)), l2 = l * l, l6 = l2 * l2 * l2;
   return [MAP.tx + MAP.k * lam * Math.cos(l) / (M * (A1 + 3 * A2 * l2 + l6 * (7 * A3 + 9 * A4 * l2))), MAP.ty - MAP.k * l * (A1 + A2 * l2 + l6 * (A3 + A4 * l2))];
 }
-const cities = D.cities.map(a => { const o = {}; VK.forEach((k,i) => o[k] = a[i]); o.id = slug(o.name); [o.x, o.y] = proj(o.lon, o.lat); C[o.cc].cities.push(o); return o; });
-const NUMV = ['pop','r1','r3','ci','pm','saf','tl','th','rain','lat'];
-const NUMC = ['hcCost','life','docs','uhc','gas','car','ins','hdi'];
+const cities = D.cities.map(r => {
+  const o = {name: r.name, cc: r.cc, lat: r.lat, lon: r.lon, raw: r, id: slug(r.name),
+    pop: r.pop ? r.pop[0] : 0, r1: r.rent[0], ci: C[r.cc].pli, pm: r.pm[0], hom: r.hom[0], t: r.t, tl: Math.min(...r.t), th: Math.max(...r.t), rain: r.rain[0]};
+  [o.x, o.y] = proj(o.lon, o.lat); C[o.cc].cities.push(o); return o;
+});
+const NUMV = ['pop','r1','ci','pm','hom','tl','th','rain','lat'];
+const NUMC = ['hcCost','life','pli'];
 const mean = (arr, k) => arr.reduce((s,o) => s + o[k], 0) / arr.length;
+const meanT = arr => arr[0].t.map((_, i) => arr.reduce((s,o) => s + o.t[i], 0) / arr.length);
 
 const cityPlace = v => ({kind:'city', id:v.id, name:v.name, c:C[v.cc], v, ccs:[v.cc]});
 function countryPlace(cc){
-  const c = C[cc], v = {}; NUMV.forEach(k => v[k] = mean(c.cities, k));
+  const c = C[cc], v = {}; NUMV.forEach(k => v[k] = mean(c.cities, k)); v.t = meanT(c.cities);
   return {kind:'country', id:'country-' + cc.toLowerCase(), name:c.name, c, v, list:c.cities, ccs:[cc]};
 }
 function multiPlace(ccs){
   const ps = ccs.map(countryPlace), v = {}, c = {};
-  NUMV.forEach(k => v[k] = mean(ps.map(p => p.v), k));
+  NUMV.forEach(k => v[k] = mean(ps.map(p => p.v), k)); v.t = meanT(ps.map(p => p.v));
   NUMC.forEach(k => c[k] = mean(ps.map(p => p.c), k));
   return {kind:'multi', id:'multi', name:ps.map(p => p.name).join(' + '), c, v, list:ps, ccs};
 }
@@ -258,7 +256,7 @@ function byId(id){
 }
 
 // state
-const DEF = {sav:300000, age:35, hh:1, ls:'comfortable', car:'0', ret:6, inf:3, to:90, spend:'', home:'new-york', sel:'lisbon', mode:'city', sort:'y', zone:'all'};
+const DEF = {sav:300000, age:35, hh:1, ls:'comfortable', ret:6, inf:3, to:90, spend:'', home:'new-york', sel:'lisbon', mode:'city', sort:'y', zone:'all'};
 let S = {...DEF};
 try { Object.assign(S, JSON.parse(localStorage.getItem('wciq.v2') || '{}')); } catch(e) {}
 const save = () => { try { localStorage.setItem('wciq.v2', JSON.stringify(S)); } catch(e) {} };
@@ -268,19 +266,16 @@ let sel = null, multi = new Set();
 
 // model
 function beds(n, ls){ let b = n <= 1 ? 1 : n === 2 ? 2 : n <= 4 ? 3 : 4; if (ls === 'frugal') b--; if (ls === 'luxury') b++; return Math.min(4, Math.max(1, b)); }
-function rentFor(v, b, ls){ const r = b === 1 ? v.r1 : b === 2 ? v.r1 + (v.r3 - v.r1) * .45 : b === 3 ? v.r3 : v.r3 * 1.3; return r * (ls === 'frugal' ? .72 : ls === 'luxury' ? 1.2 : 1); }
+const BEDK = [0, 1, 1.4, 1.85, 2.4];
+function rentFor(v, b, ls){ return v.r1 * BEDK[b] * (ls === 'frugal' ? .72 : ls === 'luxury' ? 1.2 : 1); }
 const ageF = a => a < 30 ? .8 : a < 40 ? 1 : a < 50 ? 1.3 : a < 60 ? 1.8 : 2.4;
-function carCost(p){
-  const ls = S.ls, price = p.c.car * (ls === 'frugal' ? .6 : ls === 'luxury' ? 1.8 : 1);
-  return price * .12 / 12 + p.c.ins / 12 * (ls === 'luxury' ? 1.5 : 1) + 80 * p.c.gas + 120 * p.v.ci / 100;
-}
 function rawCost(p){
-  const n = Math.max(1, Math.round(num(S.hh,1))), ls = S.ls, k = p.v.ci / 100, car = S.car === '1';
+  const n = Math.max(1, Math.round(num(S.hh,1))), ls = S.ls, k = p.v.ci / 100;
   const L = ls === 'frugal' ? .6 : ls === 'luxury' ? 2.2 : 1, hh = 1 + .75 * (n - 1), per = 1 + .8 * (n - 1), b = beds(n, ls);
   const o = {
     rent: rentFor(p.v, b, ls),
     food: 650 * k * L * hh,
-    move: (car ? 30 * k * per + carCost(p) * (n > 2 ? 1.3 : 1) : 130 * k * per * (ls === 'luxury' ? 1.5 : 1)),
+    move: 130 * k * per * (ls === 'luxury' ? 1.5 : 1),
     bills: 230 * k * (.8 + .2 * b) * (ls === 'frugal' ? .85 : ls === 'luxury' ? 1.4 : 1),
     health: p.c.hcCost * ageF(num(S.age,35)) * per * (ls === 'frugal' ? .8 : ls === 'luxury' ? 1.6 : 1),
     fun: 300 * k * L * hh,
@@ -307,7 +302,7 @@ const band = (y, F) => !isFinite(y) ? 3 : F.age + y >= F.to ? 2 : F.age + y >= F
 // controls
 const ccSorted = Object.values(C).sort((a,b) => a.name.localeCompare(b.name));
 $('#home').innerHTML = ccSorted.map(c => `<optgroup label="${esc(c.name)}">${c.cities.map(v => `<option value="${v.id}">${esc(v.name)}</option>`).join('')}</optgroup>`).join('');
-const fields = ['sav','age','hh','ls','car','ret','inf','to','spend','home'];
+const fields = ['sav','age','hh','ls','ret','inf','to','spend','home'];
 const ZONES = [['all','World',null],['am','Americas',['North America','Latin America']],['eu','Europe',['Europe']],['mea','Africa and Middle East',['Middle East','Africa']],['as','Asia',['South Asia','East Asia','Southeast Asia','Central Asia']],['oc','Oceania',['Oceania']]];
 $('#zones').innerHTML = ZONES.map(([k,l]) => `<button type="button" data-z="${k}">${l}</button>`).join('');
 function toForm(){
@@ -432,14 +427,25 @@ function strip(key, val){
   const a = dist[key], lo = a.lo, hi = a.hi, x = t => Math.max(1, Math.min(99, (t - lo) / (hi - lo) * 100));
   return `<svg viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="100" y1="8" y2="8" stroke="var(--rule)"/>${a.v.map(t => `<line x1="${x(t)}" x2="${x(t)}" y1="4" y2="12" stroke="var(--faint)" stroke-width="1"/>`).join('')}<line x1="${x(val)}" x2="${x(val)}" y1="0" y2="16" stroke="var(--ink)" stroke-width="2.5"/></svg>`;
 }
-function temps(v){ const mid = (v.tl + v.th) / 2, amp = (v.th - v.tl) / 2, pk = v.lat >= 0 ? 6.5 : .5; return MONTHS.map((m,i) => mid + amp * Math.cos(2 * Math.PI * (i - pk) / 12)); }
+const NOTE = {'est-typical': () => `estimated as official typical rent × ${D.method.typicalRatio}, the median gap to central asking rents in ${D.method.typicalRatioCities} cities`,
+  'est-model': () => `estimated from the country's price level and the city's population; median error ${Math.round(D.method.rentMedianError * 100)}% across ${D.method.rentFitCities} cities with published rents`,
+  'country': () => 'national figure'};
+const srcA = i => `<a href="${esc(SRC[i].url)}" target="_blank" rel="noopener">${esc(SRC[i].publisher)}</a>`;
+function srcList(p, R, K){
+  if (!R) return `<h3>Sources</h3><p class="src">Averages of the cities listed below. Open a city to see where its figures come from.</p>`;
+  const row = (l, f, extra) => f ? `<li><span>${l}</span> ${srcA(f[1])}, ${esc(f[2])}${f[3] ? ', ' + (f[3] === 'est-model' && l === 'Health' ? 'estimated from the country\'s price level' : NOTE[f[3]]()) : ''}${extra || ''}</li>` : '';
+  return `<h3>Sources</h3><ul class="src">` +
+    row('Rent', R.rent) + row('Other prices', K.pli, ', applied to the baseline budget') + row('Health', K.health, ', per person, ÷ 12') +
+    row('Air', R.pm) + row('Homicides', R.hom) + row('Life expectancy', K.life) + row('Climate', [0, R.rain[1], R.rain[2]]) + row('Population', R.pop) + `</ul>`;
+}
 function write(F){
   const p = sel, v = p.v, k = p.c, c = cost(p), y = years(c.total, F), o = c.o, end = F.age + y;
   const nd = need(c.total, F), got = Math.min(1, F.B / nd);
-  const parts = [[`Rent, ${c.beds} bed`,o.rent],['Food',o.food],[S.car === '1' ? 'Car and transport' : 'Transport',o.move],['Bills',o.bills],['Health cover',o.health],['Going out',o.fun],['Other',o.other]];
+  const parts = [[`Rent, ${c.beds} bed`,o.rent],['Food',o.food],['Transport',o.move],['Bills',o.bills],['Health',o.health],['Going out',o.fun],['Other',o.other]];
   const op = [1,.72,.54,.4,.3,.21,.13];
-  const T = temps(v), lo = Math.min(...T, 0), hi = Math.max(...T, 30);
-  const fact = (l, val, key, raw) => `<div><dt>${l}</dt><dd>${val}</dd>${strip(key, raw)}</div>`;
+  const T = v.t, lo = Math.min(...T, 0), hi = Math.max(...T, 30);
+  const fact = (l, val, key, raw, f) => `<div><dt>${l}</dt><dd${f && f[3] && f[3] !== 'country' ? ' class="est" title="Estimated"' : ''}>${f && f[3] && f[3] !== 'country' ? '≈' : ''}${val}</dd>${strip(key, raw)}</div>`;
+  const R = p.kind === 'city' ? v.raw : null, K = p.kind === 'multi' ? null : D.countries.find(x => x.cc === k.cc);
   let more = [];
   if (p.kind === 'city') more = [...k.cities.filter(q => q.id !== p.id).map(q => [q.id, q.name, yShort(yrsById[q.id])]), ...(k.cities.length > 1 ? [[countryPlace(k.cc).id, 'Country average', '']] : [])];
   else if (p.kind === 'country' && p.list.length > 1) more = p.list.map(q => [q.id, q.name, yShort(yrsById[q.id])]);
@@ -455,24 +461,25 @@ function write(F){
     `<dl class="rows">${parts.map(([l,val],i) => `<div><dt><i style="opacity:${op[i]}"></i>${l}</dt><dd>${usd(val)}</dd></div>`).join('')}<div class="tot"><dt>Total</dt><dd>${usd(c.total)}</dd></div></dl>` +
     `<h3>Compared with ${cities.length} cities</h3>` +
     `<dl class="rows facts">` +
-      fact('Monthly cost', usd(c.total), 'cost', c.total) +
-      fact('PM2.5 (µg/m³)', Math.round(v.pm), 'pm', v.pm) +
-      fact('Safety index', Math.round(v.saf), 'saf', v.saf) +
-      fact('Life expectancy', k.life.toFixed(0), 'life', k.life) +
+      fact('Monthly cost', usd(c.total), 'cost', c.total, R && R.rent) +
+      fact('Central 1-bed rent', usd(v.r1), 'rent', v.r1, R && R.rent) +
+      fact('PM2.5 (µg/m³)', v.pm.toFixed(v.pm < 10 ? 1 : 0), 'pm', v.pm) +
+      fact('Homicide rate', v.hom.toFixed(1), 'hom', v.hom) +
+      fact('Life expectancy', k.life.toFixed(1), 'life', k.life) +
       fact('Coldest month', Math.round(v.tl) + '°C', 'tl', v.tl) +
       fact('Warmest month', Math.round(v.th) + '°C', 'th', v.th) +
       fact('Rain per year', (Math.round(v.rain / 10) * 10).toLocaleString('en-US') + ' mm', 'rain', v.rain) +
-      fact('Health cover', usd(o.health), 'health', o.health) +
-      fact('Running a car', usd(carCost(p)), 'car', carCost(p)) +
+      fact('Health spending', usd(o.health), 'health', o.health, K && K.health) +
     `</dl>` +
     `<h3>Average temperature</h3><div class="months">${T.map((t,i) => `<div class="${t >= 15 && t <= 26 ? 'ok' : ''}" title="${MONTHS[i]}: about ${Math.round(t)}°C"><b>${Math.round(t)}°</b><i style="height:${Math.max(3, (t - lo) / (hi - lo) * 46)}px"></i>${MONTHS[i][0]}</div>`).join('')}</div>` +
+    srcList(p, R, K) +
     (more.length ? `<h3>${p.kind === 'city' ? 'Elsewhere in ' + esc(k.name) : 'Included'}</h3><dl class="rows more">${more.map(([id,n,yy]) => `<div><dt><button type="button" data-id="${id}">${esc(n)}</button></dt><dd>${yy ? yy + (isFinite(+yy) ? ' yrs' : '') : ''}</dd></div>`).join('')}</dl>` : '');
 }
 
 // results
-const SORTF = {y:p => isFinite(p.y) ? p.y : 1e9, cost:p => -p.cost, pm:p => -p.v.pm, saf:p => p.v.saf, tl:p => p.v.tl, life:p => p.c.life};
-const SORTV = {y:p => yShort(p.y), cost:p => usd(p.cost), pm:p => Math.round(p.v.pm), saf:p => Math.round(p.v.saf), tl:p => Math.round(p.v.tl) + '°C', life:p => p.c.life.toFixed(0)};
-const SORTH = {y:'Years', cost:'Per month', pm:'PM2.5', saf:'Safety', tl:'Coldest month', life:'Life exp.'};
+const SORTF = {y:p => isFinite(p.y) ? p.y : 1e9, cost:p => -p.cost, pm:p => -p.v.pm, hom:p => -p.v.hom, tl:p => p.v.tl, life:p => p.c.life};
+const SORTV = {y:p => yShort(p.y), cost:p => usd(p.cost), pm:p => Math.round(p.v.pm), hom:p => p.v.hom.toFixed(1), tl:p => Math.round(p.v.tl) + '°C', life:p => p.c.life.toFixed(0)};
+const SORTH = {y:'Years', cost:'Per month', pm:'PM2.5', hom:'Per 100k', tl:'Coldest month', life:'Life exp.'};
 function renderList(F){
   const isC = S.mode === 'country', q = slug($('#q').value), zz = ZONES.find(z => z[0] === S.zone) || ZONES[0];
   let rows = isC ? ccSorted.map(c => countryPlace(c.cc)) : cities.map(cityPlace);
@@ -497,10 +504,10 @@ function render(){
   const sp = num(S.spend, 0), hp = byId(S.home);
   if (sp > 0 && hp) ratio = sp / rawCost(hp).total;
   yrsById = {};
-  const acc = {cost:[], pm:[], saf:[], life:[], tl:[], th:[], rain:[], health:[], car:[]};
+  const acc = {cost:[], rent:[], pm:[], hom:[], life:[], tl:[], th:[], rain:[], health:[]};
   cities.forEach(v => {
     const p = cityPlace(v), c = cost(p); yrsById[v.id] = years(c.total, F);
-    acc.cost.push(c.total); acc.pm.push(v.pm); acc.saf.push(v.saf); acc.life.push(p.c.life); acc.tl.push(v.tl); acc.th.push(v.th); acc.rain.push(v.rain); acc.health.push(c.o.health); acc.car.push(carCost(p));
+    acc.cost.push(c.total); acc.rent.push(v.r1); acc.pm.push(v.pm); acc.hom.push(v.hom); acc.life.push(p.c.life); acc.tl.push(v.tl); acc.th.push(v.th); acc.rain.push(v.rain); acc.health.push(c.o.health);
   });
   dist = {}; for (const k in acc) dist[k] = {v: acc[k], lo: Math.min(...acc[k]), hi: Math.max(...acc[k])};
   renderKey(F); drawDots(); write(F); renderList(F); save();
@@ -532,6 +539,15 @@ $('#list').addEventListener('click', e => {
 });
 $('#art').addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if (b) select(byId(b.dataset.id), true); });
 window.addEventListener('hashchange', () => { const p = byId(location.hash.slice(1)); if (p && p.id !== sel.id) select(p, true); });
+$('#srcs').innerHTML =
+  `<p>Built by <a href="https://github.com/Cabaretman">Cabaretman</a>. Data compiled ${D.built} from the sources below; city figures come via the <a href="https://nostos.navoy.io/data">Nostos city dataset</a> (version ${D.compiled.version}, CC BY 4.0), which records the original source of each value. Estimated figures are marked ≈ on the page.</p>` +
+  `<h3>Method</h3><ul>` +
+  `<li>Rent is a central one-bedroom flat. Where no published asking rent exists, it is estimated (${D.cities.filter(c => c.rent[3]).length} of ${D.cities.length} cities): from official typical rents where available, otherwise from the country's price level and the city's population. Larger homes are 1.4, 1.85 and 2.4 times the one-bedroom rent.</li>` +
+  `<li>The rest of the budget is a comfortable month at US prices for one person (food $650, going out $300, other $300, bills $230, transport $130), scaled by each country's World Bank price level. Frugal is 60% of that, luxury 220%, and each extra person adds 75%.</li>` +
+  `<li>Health is average private health spending per person in the country, scaled by age (0.8 under 30, 1.3 in your 40s, 1.8 in your 50s, 2.4 from 60). It is what residents pay out of their own pocket or through private insurance, not a quote for cover.</li>` +
+  `<li>Money is withdrawn monthly at the returns and inflation you enter. Tax, pensions and other income aren't included. A country's figures average its cities listed here.</li></ul>` +
+  `<h3>Sources</h3><ul>${SRC.map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>. ${esc(x.publisher)}${x.license ? ', ' + esc(x.license) : ''}${x.via ? ', via ' + esc(x.via) : ''}.</li>`).join('')}</ul>` +
+  `<p><a href="https://github.com/Cabaretman/where-can-i-quit">Code and data on GitHub</a></p>`;
 $('#ab').addEventListener('click', () => $('#dlg').showModal());
 $('#dx').addEventListener('click', () => $('#dlg').close());
 
